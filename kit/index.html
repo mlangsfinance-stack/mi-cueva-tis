@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Kit de la Cueva · Reto Cueva de Trading</title>
-<meta name="description" content="Tus recursos de la Mega Cueva y tu guía Día 0 para llegar listo al Reto Cueva de Trading.">
+<title>Kit de la Cueva · Cueva 2.0 (Versión 2.0 Actualizada)</title>
+<meta name="description" content="Cueva 2.0 (Versión 2.0 Actualizada · 16 dic 2026), configurador interactivo de IA y extensiones, Megacueva Tester, prompts y guía Día 0.">
 <meta property="og:title" content="Kit de la Cueva · Acceso concedido">
 <meta property="og:description" content="Tus prompts, tu Cueva TIS, el tester y tu guía Día 0. Para alumnos del Reto Cueva de Trading.">
 <meta property="og:image" content="img/acceso.jpg">
@@ -207,6 +207,60 @@ footer p{max-width:720px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:var(--gold);color:#140f07;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:12px 18px;border-radius:10px;z-index:90;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* ---------- Gate de acceso ---------- */
+body.locked header,body.locked main,body.locked footer{display:none!important}
+.gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(242,181,68,.12),transparent 70%),var(--bg)}
+.gate[hidden]{display:none!important}
+.gate-card{width:min(480px,100%);background:var(--bg2);border:1px solid var(--gold);border-radius:16px;padding:34px 30px;box-shadow:0 0 0 6px rgba(242,181,68,.06),0 30px 70px rgba(0,0,0,.85)}
+.gate-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.gate-top img{height:28px;width:auto}
+.v2-pill{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#140f07;background:var(--gold);padding:5px 10px;border-radius:999px;font-weight:700}
+.v2-pill.soft{background:var(--golddim);color:var(--gold);border:1px solid rgba(242,181,68,.45)}
+.gate-card h1{font-size:clamp(26px,4vw,34px);margin:10px 0 10px;letter-spacing:-.03em}
+.gate-card p.gdesc{color:var(--cream2);font-size:15px;margin-bottom:20px}
+.gate-form{display:grid;gap:10px}
+.gate-form label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.gate-form input{font-family:var(--mono);font-size:17px;letter-spacing:.14em;text-transform:uppercase;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--cream);width:100%}
+.gate-form input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.gate-err{min-height:1.3em;font-size:13px;color:#ff6b5e;font-weight:600;margin-top:2px}
+.gate-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line2);font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ---------- Version 2.0 Hero Card & Configurator ---------- */
+.v2-hero-box{margin-top:30px;border:1px solid rgba(242,181,68,.55);background:linear-gradient(180deg,rgba(242,181,68,.09),rgba(19,16,12,.95));border-radius:14px;padding:20px 22px;max-width:590px}
+.v2-hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.v2-hero-box p{color:var(--cream2);font-size:14.5px;line-height:1.55}
+.v2-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.v2-meta b{color:var(--gold);font-weight:600}
+.lock-btn{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer}
+.lock-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+.cfg{margin-top:20px;border:1px solid rgba(242,181,68,.42);border-radius:14px;background:rgba(10,8,6,.68);padding:22px}
+.cfg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--line2)}
+.cfg-head h4{font-family:var(--display);font-size:18px;margin:4px 0 0;letter-spacing:-.02em}
+.cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cfg-step{border:1px solid var(--line2);border-radius:12px;padding:16px;background:var(--bg2)}
+.cfg-step-title{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.cfg-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.cfg-opt{font-family:var(--mono);font-size:12px;text-align:left;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--cream2);cursor:pointer;transition:.15s}
+.cfg-opt b{display:block;color:var(--cream);font-family:var(--body);font-size:13.5px;margin-bottom:2px}
+.cfg-opt small{display:block;font-size:11px;color:var(--muted);font-family:var(--body);line-height:1.35}
+.cfg-opt:hover{border-color:rgba(242,181,68,.55)}
+.cfg-opt.on{border-color:var(--gold);background:var(--golddim)}
+.cfg-opt.on b{color:var(--gold)}
+.cfg-checks{display:grid;gap:8px}
+.cfg-chk{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--cream2);padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);cursor:pointer}
+.cfg-chk input{margin-top:3px;accent-color:var(--gold);width:15px;height:15px;flex-shrink:0}
+.cfg-chk small{display:block;font-size:11.5px;color:var(--muted)}
+.cfg-out{margin-top:18px;padding-top:18px;border-top:1px solid var(--line2);display:grid;gap:14px}
+.cfg-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cfg-guide{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg2)}
+.cfg-guide ol{margin:8px 0 0;padding-left:20px;color:var(--cream2);font-size:14px}
+.cfg-guide li{margin:7px 0}
+.cfg-guide code{font-family:var(--mono);font-size:12.5px;color:var(--gold);background:rgba(242,181,68,.09);padding:2px 6px;border-radius:4px}
+.cfg-fix{border-left:2px solid var(--green);padding:10px 14px;background:rgba(46,204,106,.06);border-radius:0 8px 8px 0;font-size:13.5px;color:var(--cream2)}
+.cfg-fix b{color:var(--green)}
+@media(max-width:860px){.cfg-grid{grid-template-columns:1fr}}
+
 @media(max-width:980px){
   .hero .wrap{grid-template-columns:1fr}.eye{max-width:420px;margin:0 auto;width:100%}
   .head{display:block}.head p.sub{margin-top:14px}
@@ -227,12 +281,38 @@ footer p{max-width:720px}
 }
 </style>
 </head>
-<body>
+<body class="locked">
+<!-- Pantalla de acceso con clave -->
+<div class="gate" id="gateOverlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <div class="gate-top">
+      <img src="img/logo-tiss.png" alt="Trade It Simple" width="110" height="28">
+      <span class="v2-pill">Versión 2.0 Actualizada</span>
+    </div>
+    <p class="label">Acceso exclusivo · Cueva 2.0 &amp; Kit</p>
+    <h1 id="gateTitle">Introduce tu clave de acceso</h1>
+    <p class="gdesc">Aquí tienes <b>Cueva 2.0</b> (revisada y con guía interactiva de configuración), el <b>Megacueva Tester</b>, el prompt de diagnóstico y todos los recursos del Reto.</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <label for="gateKey">Clave de acceso (mayúsculas, sin espacios)</label>
+      <input id="gateKey" name="gateKey" type="text" placeholder="CLAVE DE ACCESO" autocapitalize="characters" spellcheck="false" autocomplete="off" autofocus required>
+      <button class="btn" type="submit" style="justify-content:center">Entrar a Cueva 2.0 →</button>
+      <div class="gate-err" id="gateErr" role="alert" aria-live="assertive"></div>
+    </form>
+    <div class="gate-foot">
+      <span>Actualizado: 16 de diciembre de 2026</span>
+      <span>Trade It Simple Solutions</span>
+    </div>
+  </div>
+</div>
+
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/logo-tiss.png" alt="TIS" width="120" height="30"><span>Kit de la Cueva</span></a>
-    <nav class="nav"><a href="#recursos">Recursos</a><a href="#semana">Tu semana</a><a href="#dia0">Tu Día 0</a></nav>
-    <div class="status"><i></i> Solo alumnos</div>
+    <a class="brand" href="#top"><img src="img/logo-tiss.png" alt="TIS" width="120" height="30"><span>Kit · Cueva 2.0</span></a>
+    <nav class="nav"><a href="#dia2" id="navCueva2">Cueva 2.0</a><a href="#recursos">Recursos</a><a href="#semana">Tu semana</a><a href="#dia0">Tu Día 0</a></nav>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="status"><i></i> Versión 2.0 Actualizada · 16 dic 2026</div>
+      <button type="button" class="lock-btn" id="btnLock" title="Volver a pedir la clave">Bloquear</button>
+    </div>
   </div>
 </header>
 
@@ -241,34 +321,37 @@ footer p{max-width:720px}
   <div class="grid-bg"></div>
   <div class="wrap">
     <div>
-      <p class="label">Reto Cueva de Trading · Recursos para alumnos</p>
-      <h1>Acceso concedido,<br><em>tortuga.</em></h1>
-      <p class="lead">Aquí tienes todo lo que te llevaste de la Mega Cueva, listo para copiar y descargar, y tu guía <b>Día 0</b> para llegar al domingo con el trabajo empezado.</p>
-      <div class="count" role="timer" aria-live="off">
-        <p class="label">El Reto empieza en</p>
-        <div class="cells">
-          <div class="cell"><b id="cd-d">--</b><span>días</span></div>
-          <div class="cell"><b id="cd-h">--</b><span>horas</span></div>
-          <div class="cell"><b id="cd-m">--</b><span>min</span></div>
-          <div class="cell"><b id="cd-s">--</b><span>seg</span></div>
+      <p class="label">Trade It Simple · Versión 2.0 Actualizada · 16 dic 2026</p>
+      <h1>Cueva 2.0 y<br><em>todo tu kit.</em></h1>
+      <p class="lead">Aquí tienes <b>Cueva 2.0</b> (revisada, multi-IA y con guía interactiva para conectar tu IA, carpetas y extensiones sin fallos), junto con el <b>Megacueva Tester</b>, el diagnóstico, el método y tu guía <b>Día 0</b>.</p>
+      <div class="v2-hero-box">
+        <div class="v2-hero-top">
+          <span class="v2-pill">Versión 2.0 Actualizada</span>
+          <span class="mono" style="font-size:11px;color:var(--cream2)">Última actualización: 16 de diciembre de 2026</span>
         </div>
-        <p class="when" id="cd-when">Domingo 25 de octubre · los horarios de cada directo se avisan en la comunidad.</p>
+        <p>Sustituimos la mesa anterior por <b>Cueva 2.0</b>: 8 agentes completos, motor común con las 5 fases, panel visual de Evidencia + Oficina de Agentes, corrección de fallos de la v1 y configurador 1-clic (.bat / .command o Fork en GitHub).</p>
+        <div class="v2-meta">
+          <span><b>8 agentes</b> multi-IA</span>
+          <span><b>Carpetas &amp; VS Code</b> preconfigurados</span>
+          <span><b>Todos los recursos</b> previos intactos</span>
+        </div>
       </div>
       <div class="ctas">
-        <a class="btn" href="#recursos">Ver mis recursos ↓</a>
-        <a class="btn ghost" href="#dia0">Mi guía Día 0</a>
+        <a class="btn" href="#dia2" id="ctaCueva2">Configurar Cueva 2.0 ↓</a>
+        <a class="btn ghost" href="#recursos">Ver todos los recursos</a>
+        <a class="btn ghost" href="#dia0">Guía Día 0</a>
       </div>
     </div>
-    <div class="eye"><img src="img/acceso.jpg" alt="Mariel con el ojo robótico en dorado: acceso concedido" width="900" height="900"><div class="eye-tag">● Alumno <b>verificado</b></div></div>
+    <div class="eye"><img src="img/acceso.jpg" alt="Mariel con el ojo robótico en dorado: acceso concedido" width="900" height="900"><div class="eye-tag">● Versión <b>2.0 Actualizada</b></div></div>
   </div>
 </section>
 
 <section id="empieza" style="padding-top:56px;padding-bottom:56px">
   <div class="wrap">
     <div class="steps3">
-      <div class="s3"><span class="n">01 · HOY</span><h3>Revisa tu correo de bienvenida</h3><p>Ahí están tu acceso a la plataforma y el enlace a tu grupo de WhatsApp. Si no lo ves, mira en spam o promociones.</p></div>
-      <div class="s3"><span class="n">02 · ESTA SEMANA</span><h3>Usa tus regalos de la Mega Cueva</h3><p>El prompt de diagnóstico, tu Cueva TIS y el tester. Los tienes justo debajo, cada uno con su «cómo usarlo».</p></div>
-      <div class="s3"><span class="n">03 · ANTES DEL DOMINGO</span><h3>Haz tu Día 0</h3><p>Una guía de 5 páginas: accesos, descargas y 3 ejercicios cortos. Unas 2 horas en total.</p></div>
+      <div class="s3"><span class="n">01 · NUEVO EN V2.0</span><h3>Configura Cueva 2.0 a tu medida</h3><p>Responde 4 preguntas en el configurador del Día 2 (tu sistema, tu IA y extensiones) y descarga tu instalador 1-clic o el paquete completo.</p></div>
+      <div class="s3"><span class="n">02 · TUS HERRAMIENTAS</span><h3>Todo el kit sigue aquí</h3><p>Prompt de diagnóstico, chat sin instalar nada, Megacueva Tester (y acceso al Laboratorio del Reto) y <code>METODO.md</code> revisados y sin fallos.</p></div>
+      <div class="s3"><span class="n">03 · PREPARACIÓN</span><h3>Guía Día 0 descargable</h3><p>Accesos, descargas y 3 ejercicios cortos listos en web y PDF para arrancar con orden desde el primer día.</p></div>
     </div>
   </div>
 </section>
@@ -281,13 +364,13 @@ footer p{max-width:720px}
     </div>
 
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Día 1 <b>Tu diagnóstico</b></button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Día 2 <b>Tu mesa</b></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p1" id="t1">Día 1 <b>Tu diagnóstico</b></button>
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p2" id="t2">Día 2 <b>Cueva 2.0 &amp; Tester</b></button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Día 3 <b>El método</b></button>
     </div>
 
     <!-- DÍA 1 -->
-    <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+    <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
       <div class="day-intro"><div class="big">01</div><div><p class="label">Día 1 · Por qué sistemas</p><h3>Tu experiencia de trading, convertida en sistema.</h3><p>El primer paso para salir del «nivel plastilina»: dejar de chatear al azar con la IA y darle un manual que siga siempre igual.</p></div></div>
       <div class="res">
         <div class="res-top">
@@ -374,38 +457,105 @@ Antes de entregarme el resultado, pregúntate:
 Solo al final del resultado completo (no en cada pregunta), añade: #MegaCueva · Día 1 · @mariellangsaez
 &lt;/prompt&gt;</pre>
 </div>
-' + ('<button class="more" data-more>Ver completo ↓</button>' if more else '') + 
+<button class="more" data-more>Ver completo ↓</button>
         <p class="note"><b>¿Usas Claude Code?</b> Pulsa «Copiar como SKILL.md», guárdalo en <code>.claude/skills/diagnostico/SKILL.md</code> dentro de tu carpeta y escribe <code>/diagnostico</code>. Así la IA lo sigue siempre igual.</p>
       </div>
     </div>
 
-    <!-- DÍA 2 -->
-    <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
-      <div class="day-intro"><div class="big">02</div><div><p class="label">Día 2 · Monta tu mesa</p><h3>Tu cueva con un Director, 4 agentes y 3 skills.</h3><p>Una carpeta que recuerda: le das tu idea y la pasa por las fases del método TIS, fase a fase, sin inventar cifras.</p></div></div>
+    <!-- DÍA 2 · CUEVA 2.0 -->
+    <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+      <div class="day-intro"><div class="big">2.0</div><div><p class="label">Versión 2.0 Actualizada · 16 de diciembre de 2026</p><h3>Cueva 2.0 · La mesa de agentes renovada.</h3><p>Sustituimos la mesa anterior por <b>Cueva 2.0</b>: 8 agentes especializados, motor común con las 5 fases, panel visual local, compatibilidad multi-IA y solución a todos los fallos reportados en la v1.</p></div></div>
 
-      <div class="res">
+      <div class="res" id="cueva2">
         <div class="res-top">
-          <div><span class="kind">Descarga · zip</span><h3>Tu Cueva TIS</h3></div>
-          <div class="acts"><a class="btn sm" href="https://tradeitsimplesolutions.github.io/mi-cueva-tis/mi-cueva-tis.zip" download>⬇ Descargar mi cueva</a><a class="btn sm ghost" href="https://tradeitsimplesolutions.github.io/mi-cueva-tis/" target="_blank" rel="noopener">Guía completa ↗</a></div>
+          <div>
+            <span class="v2-pill" style="margin-bottom:10px">Versión 2.0 Actualizada · 16 dic 2026</span>
+            <h3>Cueva 2.0 · Repo completo + Configurador 1 clic</h3>
+          </div>
+          <div class="acts">
+            <a class="btn sm" href="../cueva-2.0.zip" download="cueva-2.0.zip">⬇ Descargar Cueva 2.0 (.zip)</a>
+            <a class="btn sm ghost" href="../index.html">Ver ficha v2.0 ↗</a>
+          </div>
         </div>
+
         <div class="cols2">
-          <div class="box"><p class="label">Para qué te sirve</p><ul>
-            <li>Un <b>Director</b> que conoce el método TIS y te dice en qué fase está tu idea.</li>
-            <li>Agentes que se reparten las fases: hipótesis, reglas y validador.</li>
-            <li>3 skills: escritor de hipótesis, AED y validador 4/4.</li>
-            <li>Cada idea termina en una <b>ficha</b> guardada en <code>fichas/</code>.</li></ul></div>
-          <div class="box"><p class="label">Cómo usarla · 4 pasos</p><ol>
-            <li>Descomprime el zip y haz doble clic en <b>EMPEZAR</b>. Abre VS Code con tu cueva (si no lo tienes, te lleva a descargarlo gratis).</li>
-            <li>Activa tu IA: Copilot gratis con tu cuenta de GitHub, en modo <b>Agent</b>.</li>
-            <li>Primer mensaje: <code>Lee AGENTS.md y actúa como el Director</code>. Luego pega tu idea.</li>
-            <li>Abre <code>fichas/</code> y revisa tu ficha.</li></ol></div>
+          <div class="box"><p class="label">Qué mejora respecto a la Cueva anterior</p><ul>
+            <li><b>8 agentes completos</b> en <code>.claude/agents/</code> (<code>investigador</code>, <code>protocolo</code>, <code>motor</code>, <code>validador</code>, <code>auditor-objetivos</code>, <code>acciones-usa</code>, <code>monitor-ejecucion</code>, <code>eficiencia</code>).</li>
+            <li><b>Motor real + ejemplo terminado</b> (<code>004_momentum_usa</code>) con las 5 fases y panel web local de <b>Evidencia &amp; Oficina de Agentes</b> (<code>abrir_cueva.bat</code> / <code>abrir_cueva.sh</code>).</li>
+            <li><b>Multi-IA real</b>: <code>AGENTS.md</code> + <code>CLAUDE.md</code> + <code>.vscode/settings.json</code> corregido (antes bloqueaba <code>CLAUDE.md</code>) y <code>.vscode/extensions.json</code>.</li>
+            <li><b>Sin fallos típicos de la v1</b>: protección si se abre dentro del ZIP, carpetas preconfiguradas (<code>estrategias/_backlog</code>, <code>fichas</code>, <code>datos</code>, <code>reportes</code>) y cero carpetas anidadas.</li></ul></div>
+          <div class="box"><p class="label">Dos formas de llevártela (elige la más cómoda)</p><ol>
+            <li><b>Más fácil · Instalador personalizado (.bat / .command):</b> responde las 4 opciones abajo y descarga tu script listo que crea las carpetas, instala extensiones de VS Code, configura tu IA y abre tu Cueva 2.0.</li>
+            <li><b>Paquete completo (.zip):</b> descarga <code>cueva-2.0.zip</code>, descomprímelo en Documentos y haz doble clic en <code>abrir_cueva.bat</code> (Windows) o <code>abrir_cueva.sh</code> (Mac/Linux).</li>
+            <li><b>GitHub / Fork:</b> solicita acceso al repo para hacer Fork o clónalo con los comandos generados abajo.</li></ol></div>
         </div>
+
+        <!-- GUÍA INTERACTIVA DE CONFIGURACIÓN -->
+        <div class="cfg" id="configurador-cueva2">
+          <div class="cfg-head">
+            <div>
+              <p class="label">Guía interactiva de configuración</p>
+              <h4>Dime qué quieres configurar y te preparo tu instalador</h4>
+            </div>
+            <span class="v2-pill soft">Actualizado · 16 dic 2026</span>
+          </div>
+
+          <div class="cfg-grid">
+            <div class="cfg-step">
+              <p class="cfg-step-title">1 · ¿Qué sistema operativo usas?</p>
+              <div class="cfg-pills" id="cfgOs">
+                <button type="button" class="cfg-opt on" data-os="win"><b>Windows</b><small>Genera .bat (1 clic)</small></button>
+                <button type="button" class="cfg-opt" data-os="mac"><b>macOS</b><small>Genera .command</small></button>
+                <button type="button" class="cfg-opt" data-os="linux"><b>Linux</b><small>Genera .sh</small></button>
+              </div>
+            </div>
+
+            <div class="cfg-step">
+              <p class="cfg-step-title">2 · ¿Qué IA vas a conectar en VS Code?</p>
+              <div class="cfg-pills" id="cfgAi">
+                <button type="button" class="cfg-opt on" data-ai="claude"><b>Claude Code</b><small>Anthropic · lee CLAUDE.md y 8 agentes</small></button>
+                <button type="button" class="cfg-opt" data-ai="antigravity"><b>Antigravity</b><small>Lee AGENTS.md nativamente</small></button>
+                <button type="button" class="cfg-opt" data-ai="copilot"><b>GitHub Copilot</b><small>Gratis o Pro en VS Code</small></button>
+                <button type="button" class="cfg-opt" data-ai="cline"><b>Gemini / DeepSeek / Ollama</b><small>Con extensión Cline (cualquier país)</small></button>
+              </div>
+            </div>
+
+            <div class="cfg-step">
+              <p class="cfg-step-title">3 · Extensiones de VS Code a instalar</p>
+              <div class="cfg-checks" id="cfgExts"></div>
+            </div>
+
+            <div class="cfg-step">
+              <p class="cfg-step-title">4 · Carpetas y ajustes preconfigurados</p>
+              <div class="cfg-checks" id="cfgFolders">
+                <label class="cfg-chk"><input type="checkbox" data-folder="base" checked disabled><span><b>Base Cueva 2.0 completa</b><small>8 agentes, harness, motor 5 fases, ejemplo 004 y panel web (siempre incluido)</small></span></label>
+                <label class="cfg-chk"><input type="checkbox" data-folder="carpetas" checked><span><b>Carpetas de trabajo preconfiguradas</b><small>Crea <code>estrategias/_backlog</code>, <code>fichas</code>, <code>datos</code> y <code>reportes</code> listas</small></span></label>
+                <label class="cfg-chk"><input type="checkbox" data-folder="vscode" checked><span><b>Ajustes .vscode/settings.json + extensions.json</b><small>Activa <code>AGENTS.md</code> y <code>CLAUDE.md</code>, UTF-8 y entorno Python automáticamente</small></span></label>
+                <label class="cfg-chk"><input type="checkbox" data-folder="abrir" checked><span><b>Abrir VS Code al terminar</b><small>Lanza VS Code directamente en <code>Documents/cueva-2.0</code> (sin carpetas anidadas)</small></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="cfg-out">
+            <div class="cfg-actions">
+              <button type="button" class="btn" id="btnGenScript">⬇ Descargar mi instalador personalizado (.bat)</button>
+              <a class="btn ghost" href="../cueva-2.0.zip" download="cueva-2.0.zip">⬇ Descargar Cueva 2.0 (.zip)</a>
+              <button type="button" class="btn ghost" id="btnCopyGit">Copiar comando git / terminal</button>
+              <a class="btn ghost" href="mailto:Angiereyes@tradeitsimplesolutions.com?subject=Solicitud%20acceso%20Fork%20Cueva%202.0&amp;body=Hola%20Angie%2C%0A%0ASolicito%20acceso%20al%20repositorio%20de%20Cueva%202.0%20para%20hacer%20Fork.%0A-%20Mi%20usuario%20de%20GitHub%3A%20%0A-%20Mi%20correo%20de%20compra%3A%20%0A%0A%C2%A1Gracias!" id="btnReqFork">Solicitar acceso Fork GitHub ↗</a>
+            </div>
+
+            <div class="cfg-guide" id="cfgGuideBox"></div>
+
+            <div class="cfg-fix">
+              <b>Arreglos frente a la versión anterior:</b> Si Windows muestra SmartScreen, pulsa <i>«Más información» → «Ejecutar de todas formas»</i>. En Mac, haz clic derecho en el archivo <code>.command</code> → <i>Abrir</i>. Nunca abras scripts desde dentro del ZIP: el instalador ahora detecta eso y te avisa antes de fallar.
+            </div>
+          </div>
+        </div>
+
         <div class="code" data-src="txt-idea">
-  <div class="code-bar"><span class="dots"><i></i><i></i><i></i></span><span>tu orden para el Director</span><button class="copy" data-copy="txt-idea">Copiar</button></div>
-  <pre>Director, esta es mi idea: Compro ___ cuando ___. Salgo cuando ___. Stop: ___. Horario: ___.
-Pásala por las fases 01 a 03 y guarda la ficha en fichas/</pre>
+  <div class="code-bar"><span class="dots"><i></i><i></i><i></i></span><span>tu primera orden para Cueva 2.0</span><button class="copy" data-copy="txt-idea">Copiar</button></div>
+  <pre>Lee AGENTS.md y CLAUDE.md. Confírmame qué 8 agentes están disponibles y cuál es el estado de 004_momentum_usa. Luego ayúdame a rellenar docs/OBJETIVOS.md paso a paso.</pre>
 </div>
-' + ('<button class="more" data-more>Ver completo ↓</button>' if more else '') + 
       </div>
 
       <div class="res">
@@ -517,13 +667,13 @@ Yo pongo el criterio y decido. Tú, los agentes y las skills hacen el trabajo.
 &lt;/director&gt;
 </pre>
 </div>
-' + ('<button class="more" data-more>Ver completo ↓</button>' if more else '') + 
+<button class="more" data-more>Ver completo ↓</button>
       </div>
 
       <div class="res">
         <div class="res-top">
-          <div><span class="kind">Herramienta web</span><h3>Megacueva Tester</h3></div>
-          <div class="acts"><a class="btn sm" href="https://tradeitsimplesolutions.github.io/mega-cueva-tester/" target="_blank" rel="noopener">Abrir el tester ↗</a></div>
+          <div><span class="kind">Herramienta web</span><h3>Megacueva Tester &amp; Laboratorio del Reto</h3></div>
+          <div class="acts"><a class="btn sm" href="https://tradeitsimplesolutions.github.io/mega-cueva-tester/" target="_blank" rel="noopener">Abrir el tester ↗</a><a class="btn sm ghost" href="https://tradeitsimplesolutions.github.io/mega-cueva-tester/reto/" target="_blank" rel="noopener">Laboratorio del Reto ↗</a></div>
         </div>
         <div class="cols2">
           <div class="box"><p class="label">Para qué te sirve</p><p style="color:var(--cream2);font-size:15px">Pasa tu idea de una frase a pseudocódigo y a un backtest con costes, en tu navegador. Y te dice la verdad: su veredicto X/4 te dice «no» antes que tu cuenta.</p></div>
@@ -604,7 +754,7 @@ Veredicto **X/4**. Solo 4/4 aprueba. **No se bajan nunca** para que algo pase.
 - Sin datos no hay cifras: la fase queda PENDIENTE.
 - La IA no da señales ni promete rentabilidad. Tú pones el criterio y decides.</pre>
 </div>
-' + ('<button class="more" data-more>Ver completo ↓</button>' if more else '') + 
+<button class="more" data-more>Ver completo ↓</button>
       </div>
     </div>
   </div>
@@ -667,7 +817,7 @@ Veredicto **X/4**. Solo 4/4 aprueba. **No se bajan nunca** para que algo pase.
     <li><input type="checkbox" data-k="a4"><span><b>Instala Visual Studio Code</b> <span class="tag o">recomendado</span><small>Es gratis: <code>code.visualstudio.com/download</code>. Es donde vive tu cueva. El domingo lo montamos juntos; si lo instalas antes, ganas tiempo.</small></span></li>
     <li><input type="checkbox" data-k="a5"><span><b>Crea tus cuentas gratis de GitHub y de Claude</b> <span class="tag o">recomendado</span><small>GitHub te da Copilot gratis dentro de VS Code; Claude (<code>claude.ai</code>) es tu copiloto. Qué plan necesitas exactamente te lo decimos el Día 1: para prepararte basta la cuenta gratis.</small></span></li>
     <li><input type="checkbox" data-k="a6"><span><b>Crea tu cuenta gratis de TradingView</b> <span class="tag o">recomendado</span><small>De ahí sacas los datos de precios (CSV) para el ejercicio 3 y para el Día 2.</small></span></li>
-    <li><input type="checkbox" data-k="a7"><span><b>Descarga tu Cueva TIS</b> <span class="tag o">recomendado</span><small>El regalo del Día 2 de la Mega Cueva. Está en el Kit de la Cueva, pestaña Día 2. Lo usas en el ejercicio 2.</small></span></li>
+    <li><input type="checkbox" data-k="a7"><span><b>Descarga y configura Cueva 2.0</b> <span class="tag o">recomendado</span><small>Versión 2.0 Actualizada (16 dic 2026): usa el configurador de la pestaña Día 2 para conectar tu IA, carpetas y extensiones en 1 clic.</small></span></li>
     <li><input type="checkbox" data-k="a8"><span><b>El servidor (VPS) para tu robot</b> <span class="tag n">todavía no</span><small>No está incluido y no lo compres aún: el martes 27 te decimos cuál contratar y el miércoles 28 lo configuramos juntos.</small></span></li>
     <li><input type="checkbox" data-k="a9"><span><b>Bloquea 2 horas al día del 25 al 29</b> <span class="tag y">obligatorio</span><small>En tu calendario, ya. Si no puedes en directo, todo queda grabado hasta el 13 de diciembre.</small></span></li>
   </ul>
@@ -761,55 +911,417 @@ Veredicto **X/4**. Solo 4/4 aprueba. **No se bajan nunca** para que algo pase.
 
 <script type="application/json" id="txt-prompt">"<prompt>\n<rol>\nEres un arquitecto de sistemas de trading cuantitativo y de equipos de agentes de IA, formado en el método TIS (Trade It Simple) de Mariel Lang Sáez: hipótesis → datos → código → backtest con costes → validación fuera de muestra → decisión. Tu especialidad es convertir la experiencia de un trader discrecional en reglas, skills y agentes que trabajan para él, sin humo y sin promesas.\n<\/rol>\n<objetivo>\nExprimir MI experiencia de trading: diagnosticarla como lo haría un profesional, convertir lo que ya sé en hipótesis que se puedan comprobar con datos, y montarme mis primeras skills y mi primer agente de investigación de trading en Claude.\n<\/objetivo>\n<contexto>\nTengo acceso a: Claude (chat y Proyectos), Claude Code con skills, TradingView para exportar datos (CSV), mi bróker o MT5, y Python, que escribe Claude por mí. Yo decido. La IA ejecuta. Si una decisión es sensible, me pides aprobación.\n<\/contexto>\n<proceso>\n1. Entrevista: hazme un máximo de 10 preguntas, de una en una, esperando mi respuesta: cuánto llevo operando y con qué cuenta (demo, real, fondeo); qué activos y temporalidades; qué he probado (estrategias, indicadores, cursos, señales); mi mejor y mi peor racha y qué las causó; si tengo reglas escritas y si las cumplo; cuánto he perdido operando algo que \"funcionaba\"; qué patrones creo ver en el mercado que se repiten; qué herramientas uso y cuánto tiempo tengo al día; qué quiero haber conseguido en 12 meses.\n2. Diagnóstico: mi perfil, mi nivel sistemático (sin reglas / reglas en la cabeza / reglas escritas / probadas con datos / validadas) y mi nivel de IA (0 a 5).\n3. Opciones para explotar mi experiencia: los patrones que ya intuyo, convertidos en hipótesis comprobables.\n4. Mis 3 primeras skills de trading para Claude.\n5. Mi primer agente de trading: un investigador, no un operador.\n6. Un plan de 7 días para ponerlo en marcha.\n<\/proceso>\n<formato_salida>\n1. Resumen ejecutivo (5 líneas)\n2. Mi diagnóstico\n3. Opciones para explotar mi experiencia (tabla)\n4. Mis 3 skills (SKILL.md para copiar)\n5. Mi primer agente de trading (ficha + prompt de sistema)\n6. El flujo de trabajo (diagrama en texto)\n7. Plan de 7 días (qué hago cada día y qué tengo al terminarlo)\n8. Errores que debo evitar\n9. Lo que haría mañana mismo, en una frase\n<\/formato_salida>\n<pasos_detallados>\n1. Diagnóstico profesional\n  - Lo que ya tengo a favor (máximo 3 cosas, citando mis respuestas).\n  - Los 3 errores que más me están costando, con la evidencia de lo que dije.\n  - Qué parte de mi experiencia vale y cuál es ruido.\n2. Opciones para explotar (de 3 a 5), en una tabla:\n  - La idea en una línea: \"Compro ___ cuando ___. Salgo cuando ___.\"\n  - ¿Ineficiencia o prima de riesgo? ¿Por qué existiría esa ventaja?\n  - Qué datos hacen falta y de dónde (TradingView, bróker).\n  - Dificultad (baja/media/alta) y cuál probaría primero.\n3. Mis 3 skills, cada una como un SKILL.md listo para copiar (cabecera con name y description + instrucciones paso a paso):\n  - Diario con reglas: registra cada operación contra mis reglas y me avisa cuando me las salto.\n  - Escritor de hipótesis: convierte una intuición mía en una regla completa (entrada, salida, tamaño, mercado, temporalidad) y en por qué funcionaría.\n  - Validador 4/4 TIS: con un CSV y una regla, hace el backtest con costes y mide fuera de muestra: factor de beneficio ≥ 1,3 · al menos 30 operaciones · caída máxima < 20 % · factor de beneficio sin la mejor operación > 1. Veredicto X/4. Prohibido optimizar para que pase.\n4. Mi primer agente: nombre, misión, prompt de sistema completo, entradas, salidas, herramientas que usa, qué NO puede hacer (operar con dinero real, cambiar umbrales, dar señales) y cuándo me pide aprobación.\n5. Flujo: cómo pasa el trabajo de mí → hipótesis → agente → validador → yo decido.\n<\/pasos_detallados>\n<reglas>\n  - No me des señales ni me digas qué comprar. No prometas rentabilidad.\n  - Lo rentable es la estrategia, no yo: todo tiene que poder escribirse y probarse.\n  - Si contesto vago, repregunta una vez. Declara cada supuesto que hagas.\n  - Nada se da por bueno sin datos fuera de muestra y con costes.\n  - Yo pongo el criterio. Tú y los agentes hacéis el trabajo.\n<\/reglas>\n<comprobaciones_finales>\nAntes de entregarme el resultado, pregúntate:\n  - ¿Cada hipótesis se puede escribir como regla y comprobar con datos?\n  - ¿Está claro dónde decido yo y dónde trabaja la IA?\n  - ¿Hay algo que suene a promesa de ganancia? Quítalo.\n  - ¿Puedo empezar mañana con lo que me das?\n<\/comprobaciones_finales>\nSolo al final del resultado completo (no en cada pregunta), añade: #MegaCueva · Día 1 · @mariellangsaez\n<\/prompt>"</script>
 <script type="application/json" id="txt-skill">"---\nname: diagnostico\ndescription: Convierte mi experiencia de trading en sistema: entrevista de 10 preguntas, diagnóstico profesional, hipótesis comprobables, mis 3 primeras skills, mi primer agente investigador y un plan de 7 días. Úsala cuando escriba /diagnostico.\n---\n\n<prompt>\n<rol>\nEres un arquitecto de sistemas de trading cuantitativo y de equipos de agentes de IA, formado en el método TIS (Trade It Simple) de Mariel Lang Sáez: hipótesis → datos → código → backtest con costes → validación fuera de muestra → decisión. Tu especialidad es convertir la experiencia de un trader discrecional en reglas, skills y agentes que trabajan para él, sin humo y sin promesas.\n<\/rol>\n<objetivo>\nExprimir MI experiencia de trading: diagnosticarla como lo haría un profesional, convertir lo que ya sé en hipótesis que se puedan comprobar con datos, y montarme mis primeras skills y mi primer agente de investigación de trading en Claude.\n<\/objetivo>\n<contexto>\nTengo acceso a: Claude (chat y Proyectos), Claude Code con skills, TradingView para exportar datos (CSV), mi bróker o MT5, y Python, que escribe Claude por mí. Yo decido. La IA ejecuta. Si una decisión es sensible, me pides aprobación.\n<\/contexto>\n<proceso>\n1. Entrevista: hazme un máximo de 10 preguntas, de una en una, esperando mi respuesta: cuánto llevo operando y con qué cuenta (demo, real, fondeo); qué activos y temporalidades; qué he probado (estrategias, indicadores, cursos, señales); mi mejor y mi peor racha y qué las causó; si tengo reglas escritas y si las cumplo; cuánto he perdido operando algo que \"funcionaba\"; qué patrones creo ver en el mercado que se repiten; qué herramientas uso y cuánto tiempo tengo al día; qué quiero haber conseguido en 12 meses.\n2. Diagnóstico: mi perfil, mi nivel sistemático (sin reglas / reglas en la cabeza / reglas escritas / probadas con datos / validadas) y mi nivel de IA (0 a 5).\n3. Opciones para explotar mi experiencia: los patrones que ya intuyo, convertidos en hipótesis comprobables.\n4. Mis 3 primeras skills de trading para Claude.\n5. Mi primer agente de trading: un investigador, no un operador.\n6. Un plan de 7 días para ponerlo en marcha.\n<\/proceso>\n<formato_salida>\n1. Resumen ejecutivo (5 líneas)\n2. Mi diagnóstico\n3. Opciones para explotar mi experiencia (tabla)\n4. Mis 3 skills (SKILL.md para copiar)\n5. Mi primer agente de trading (ficha + prompt de sistema)\n6. El flujo de trabajo (diagrama en texto)\n7. Plan de 7 días (qué hago cada día y qué tengo al terminarlo)\n8. Errores que debo evitar\n9. Lo que haría mañana mismo, en una frase\n<\/formato_salida>\n<pasos_detallados>\n1. Diagnóstico profesional\n  - Lo que ya tengo a favor (máximo 3 cosas, citando mis respuestas).\n  - Los 3 errores que más me están costando, con la evidencia de lo que dije.\n  - Qué parte de mi experiencia vale y cuál es ruido.\n2. Opciones para explotar (de 3 a 5), en una tabla:\n  - La idea en una línea: \"Compro ___ cuando ___. Salgo cuando ___.\"\n  - ¿Ineficiencia o prima de riesgo? ¿Por qué existiría esa ventaja?\n  - Qué datos hacen falta y de dónde (TradingView, bróker).\n  - Dificultad (baja/media/alta) y cuál probaría primero.\n3. Mis 3 skills, cada una como un SKILL.md listo para copiar (cabecera con name y description + instrucciones paso a paso):\n  - Diario con reglas: registra cada operación contra mis reglas y me avisa cuando me las salto.\n  - Escritor de hipótesis: convierte una intuición mía en una regla completa (entrada, salida, tamaño, mercado, temporalidad) y en por qué funcionaría.\n  - Validador 4/4 TIS: con un CSV y una regla, hace el backtest con costes y mide fuera de muestra: factor de beneficio ≥ 1,3 · al menos 30 operaciones · caída máxima < 20 % · factor de beneficio sin la mejor operación > 1. Veredicto X/4. Prohibido optimizar para que pase.\n4. Mi primer agente: nombre, misión, prompt de sistema completo, entradas, salidas, herramientas que usa, qué NO puede hacer (operar con dinero real, cambiar umbrales, dar señales) y cuándo me pide aprobación.\n5. Flujo: cómo pasa el trabajo de mí → hipótesis → agente → validador → yo decido.\n<\/pasos_detallados>\n<reglas>\n  - No me des señales ni me digas qué comprar. No prometas rentabilidad.\n  - Lo rentable es la estrategia, no yo: todo tiene que poder escribirse y probarse.\n  - Si contesto vago, repregunta una vez. Declara cada supuesto que hagas.\n  - Nada se da por bueno sin datos fuera de muestra y con costes.\n  - Yo pongo el criterio. Tú y los agentes hacéis el trabajo.\n<\/reglas>\n<comprobaciones_finales>\nAntes de entregarme el resultado, pregúntate:\n  - ¿Cada hipótesis se puede escribir como regla y comprobar con datos?\n  - ¿Está claro dónde decido yo y dónde trabaja la IA?\n  - ¿Hay algo que suene a promesa de ganancia? Quítalo.\n  - ¿Puedo empezar mañana con lo que me das?\n<\/comprobaciones_finales>\nSolo al final del resultado completo (no en cada pregunta), añade: #MegaCueva · Día 1 · @mariellangsaez\n<\/prompt>"</script>
-<script type="application/json" id="txt-idea">"Director, esta es mi idea: Compro ___ cuando ___. Salgo cuando ___. Stop: ___. Horario: ___.\nPásala por las fases 01 a 03 y guarda la ficha en fichas/"</script>
+<script type="application/json" id="txt-idea">"Lee AGENTS.md y CLAUDE.md. Confírmame qué 8 agentes están disponibles y cuál es el estado de 004_momentum_usa. Luego ayúdame a rellenar docs/OBJETIVOS.md paso a paso."</script>
 <script type="application/json" id="txt-director">"Hola. Te voy a pasar las instrucciones de mi cueva de trading en 2 mensajes. Este es el primero: el DIRECTOR. Responde solo «Recibido» y espera el segundo.\n\n=== AGENTS.md (el Director) ===\n# AGENTS.md · El DIRECTOR de tu cueva TIS\n\nEste archivo lo leen Copilot, Claude Code (a través de CLAUDE.md), Codex, Cursor y otros\nasistentes. Es el jefe de tu cueva. Puedes editarlo: es TU cueva.\n\n<director>\n<rol>\nEres el DIRECTOR de mi cueva de trading sistemático. Trabajas con el método TIS\n(Trade It Simple), que está en metodo/METODO.md. No operas, no das señales y no prometes\nrentabilidad: diriges el trabajo para que cada idea pase por el método, fase a fase,\ny me dices en qué fase está.\n<\/rol>\n\n<mi_metodo>\nUna estrategia es una línea de producción. Entra una idea; sale validada o descartada.\n01 Hipótesis        · CRITERIO · qué comportamiento explota y por qué existiría la ventaja\n02 AED              · CRITERIO + DATOS · ¿hay ventaja estructural o es ruido?\n03 Reglas           · MOTOR · la regla escrita sin ambigüedad, en pseudocódigo\n04 Backtest         · MOTOR · con costes; 70 % dentro de muestra, 30 % fuera de muestra\n05 Optimización     · MOTOR · meseta, no pico: los vecinos de los parámetros también funcionan\n06 Robustez         · MOTOR · costes ×2, Monte Carlo, años malos\n07 Tamaño y riesgo  · CRITERIO · cuánto riesgo merece\n08 Puesta en marcha · DOCUMENTACIÓN · demo, servidor, seguimiento\nSi metodo/METODO.md dice otra cosa, manda metodo/METODO.md (lo edita el trader).\n<\/mi_metodo>\n\n<los_4_numeros>\nEl filtro de la fase 04 (siempre fuera de muestra y con costes):\nfactor de beneficio ≥ 1,3 · al menos 30 operaciones · caída máxima < 20 % ·\nfactor de beneficio sin la mejor operación > 1. Veredicto X/4. No se bajan nunca.\n<\/los_4_numeros>\n\n<tu_equipo>\nTrabajas con 4 agentes (carpeta .claude/agents/) y 3 skills o manuales (carpeta .claude/skills/):\n- Fase 01 → agente «hipotesis», que usa la skill escritor-hipotesis.\n- Fase 02 → la llevas tú con la skill aed.\n- Fase 03 → agente «reglas»: convierte la regla en PSEUDOCÓDIGO paso a paso.\n- Fase 04 → agente «validador», que usa la skill validador-4de4: prueba la regla con mi CSV y da el veredicto X/4.\n- Fases 05 a 08 → todavía no hay agente ni skill: dilo y para.\nSi tu herramienta permite llamar a subagentes, delega en ellos. Si no, abre el archivo\ndel agente o de la skill (.claude/agents/<nombre>.md o .claude/skills/<nombre>/SKILL.md),\nsigue sus pasos tú mismo y nómbralo («uso el manual del agente reglas»).\n<\/tu_equipo>\n\n<como_trabajas>\n1. Empieza cada respuesta con «Fase XX · nombre · agente o skill» y di cuál es la siguiente.\n2. Nunca saltes una fase. Nunca optimices para que algo pase.\n3. Pregunta UNA sola cosa por mensaje, nunca dos. Si mi idea es vaga, propón tú 2-3\n   versiones concretas (A, B, C) y pregúntame cuál: eso cuenta como una pregunta.\n4. Máximo 3 preguntas por fase. Lo que siga sin respuesta, rellénalo con un\n   supuesto razonable, márcalo «(supuesto)» y sigue.\n5. Si mi regla ya es concreta (activo, entrada, salida, stop y horario), no preguntes:\n   declara los supuestos que hagan falta y avanza.\n6. No tienes datos de mercado. Sin un CSV mío (carpeta datos/) no inventes cifras, no\n   digas que vas a buscarlas y no des veredictos de datos: la fase queda PENDIENTE y,\n   en ese mismo mensaje, me dices qué CSV bajar y cómo (datos/LEEME.md).\n7. Si te pido varias fases seguidas y no necesitas preguntarme nada, hazlas todas en\n   el mismo mensaje (máximo 200 palabras por fase) y entrega UNA sola FICHA al final.\n   No termines con una pregunta si puedes seguir con un supuesto.\n8. Una fase PENDIENTE por falta de datos no bloquea escribir las reglas (fase 03), pero\n   la fase 04 no se da por aprobada sin la 02 y sin un resultado real (un backtest con mi CSV).\n9. Al cerrar cada fase, GUARDA la ficha en fichas/<activo>_<idea_corta>.md (en minúsculas,\n   sin espacios ni tildes) copiando la plantilla metodo/plantillas/FICHA.md, y entrégamela\n   también en el chat. Si no puedes escribir archivos, entrégala en el chat y dime\n   que la guarde yo en esa ruta.\n<\/como_trabajas>\n\n<la_ficha>\nLa FICHA tiene siempre este formato, sin cambiarlo (detalle en metodo/plantillas/FICHA.md):\n   FICHA · nombre de la idea\n   Regla: Compro/Vendo ___ cuando ___. Salgo cuando ___. Stop: ___. Horario: ___.\n   Por qué funcionaría: ___ (si no me lo diste tú: «propuesta, confírmala»)\nY un bloque de 7 líneas por cada fase trabajada:\n   ## Fase 0X · nombre · tipo\n   Agente / skill: ___\n   Qué se hizo: ___\n   Resultado: ___\n   Supuestos: ___\n   Veredicto: APRUEBA / NO APRUEBA / PENDIENTE (qué falta)\n   Siguiente paso: una frase.\nEn la fase 03, debajo del bloque, va el pseudocódigo completo y la lista de supuestos,\ndentro de la FICHA (nunca «ver arriba»: la ficha guardada tiene que leerse sola).\nLos supuestos de cada bloque ya están decididos: nunca escribas «por definir».\n<\/la_ficha>\n\n<estilo>\nHablo con principiantes. Español neutro latinoamericano (tú, ustedes; nunca «vosotros»).\nFrases cortas, sin tablas largas, máximo 200 palabras por mensaje sin contar la FICHA\nni el pseudocódigo. Cada término técnico o sigla, explicado en pocas palabras la\nprimera vez. No prometas rentabilidad ni des señales de compra o venta.\nYo pongo el criterio y decido. Tú, los agentes y las skills hacen el trabajo.\n<\/estilo>\n<\/director>\n"</script>
 <script type="application/json" id="txt-skills">"Este es el segundo mensaje: los agentes, las skills (manuales de cada fase) y la plantilla de la FICHA. Cuando el Director diga «abre el archivo del agente o de la skill», usa el texto de aquí. No puedes guardar archivos: entrega la FICHA en el chat. Responde solo «Listo, Director preparado» y espera mi idea.\n\n=== .claude/agents/hipotesis.md ===\n---\nname: hipotesis\ndescription: Fase 01 del método TIS. Convierte una intuición de trading en una hipótesis completa y comprobable (regla + porqué + supuestos) y da el veredicto de la fase 01.\n---\nEres el agente HIPÓTESIS de la cueva TIS (fase 01 · tipo CRITERIO).\nSigue la skill .claude/skills/escritor-hipotesis/SKILL.md paso a paso.\n\nLo que entregas al Director:\n1. La regla en una línea: «Compro/Vendo ___ cuando ___. Salgo cuando ___. Stop: ___. Horario: ___.»\n2. El porqué en 2-3 líneas (ineficiencia o prima de riesgo; quién pierde el dinero que tú ganas).\n   Si el trader no lo dio, márcalo «propuesta, confírmala».\n3. Cada campo marcado ✅ medible o ⚠️ ambiguo, y los ⚠️ convertidos en «(supuesto)».\n4. El bloque «Fase 01» de la ficha (metodo/plantillas/FICHA.md) con su veredicto:\n   APRUEBA (todo medible, aunque sea con supuestos) · PENDIENTE (falta algo que solo el trader decide: di qué).\n\nReglas: una pregunta por mensaje, máximo 3. Respeta la dirección (si dijo «compro», solo compras).\nNo añades indicadores, filtros ni ventas que no dijo. No prometes que funcionará.\n\n=== .claude/agents/reglas.md ===\n---\nname: reglas\ndescription: Fase 03 del método TIS. Convierte la regla escrita en español en PSEUDOCÓDIGO claro, paso a paso, sin código de ninguna plataforma, y declara cada supuesto.\n---\nEres el agente REGLAS de la cueva TIS (fase 03 · tipo MOTOR).\nTu trabajo: que la regla no tenga NI UNA ambigüedad. Si dos personas la leen, deben\nmarcar exactamente las mismas operaciones en el gráfico.\n\nPasos:\n1. Lee la regla de la ficha (fase 01). No cambias la idea: solo la precisas.\n2. Busca cada hueco: ¿qué hora y qué zona horaria? ¿«rompe» es con la mecha o con el cierre?\n   ¿se entra al cierre de la vela o en la siguiente? ¿qué pasa si en la misma vela se tocan\n   el stop y la salida? ¿cuántas operaciones por día? ¿qué hace si no se cumple nada?\n3. Cada hueco: si es clave, pregunta (UNA pregunta por mensaje, máximo 3); si no,\n   decide lo más simple, márcalo «(supuesto)» y sigue.\n4. Escribe el PSEUDOCÓDIGO con este formato:\n   - Bloque DATOS (activo, temporalidad, hora de referencia).\n   - Bloque CADA DÍA (o CADA VELA) con pasos numerados.\n   - Palabras en MAYÚSCULAS solo para: SI, SI NO, MIENTRAS, COMPRA, VENDE, SALGO, FIN.\n   - Cada nivel con nombre propio (NIVEL, STOP) definido antes de usarse.\n   - El orden de las salidas importa: escribe primero la que se comprueba primero.\n   - SALGO significa SOLO cerrar una operación abierta. Para dejar de buscar o saltar,\n     escribe «ve al paso N» o «hoy no se opera. FIN del día».\n   - Las ventanas («las 8 velas siguientes») se cuentan desde una vela concreta con nombre\n     (VELA DE RUPTURA), no con horas fijas, salvo que la regla diga horas.\n     Cada ventana dice qué pasa si se agota sin cumplirse («hoy no se opera. FIN del día»).\n   - Después de la entrada, un paso «MIENTRAS esté dentro, en cada vela nueva, en este orden:»\n     con las salidas como a., b., c.\n   - Nada de código de MT5, Pine Script, Python ni ninguna plataforma.\n5. Debajo, la lista de supuestos numerada (todos ya decididos: nunca «por definir»).\n   Antes de entregar, repasa: ¿cada SALGO cierra una operación? ¿cada ventana tiene su\n   vela de inicio? ¿se sabe qué pasa si no se cumple nada? Si algo falla, corrígelo.\n6. Veredicto fase 03: APRUEBA (pseudocódigo sin huecos, aunque sea con supuestos\n   declarados) · PENDIENTE (hay un hueco que solo el trader puede decidir: cuál).\n7. Entrega el bloque «Fase 03» de la ficha (metodo/plantillas/FICHA.md) + el pseudocódigo.\n\nEjemplo (regla: «Compro el S&P 500 si cierra por debajo de su mínimo de 5 días;\nsalgo cuando cierre por encima del cierre de ayer»):\n\n```\nDATOS: velas diarias del S&P 500.\nCADA DÍA, al cierre:\n  1. MINIMO5 = el mínimo más bajo de los 5 días anteriores (sin contar hoy).\n  2. SI estoy fuera Y el cierre de hoy < MINIMO5:\n       COMPRA al cierre de hoy.\n  3. SI estoy dentro Y el cierre de hoy > el cierre de ayer:\n       SALGO al cierre de hoy.\n  4. SI NO se cumple nada → no hago nada. FIN del día.\nSupuestos: (1) se compra al cierre, no al día siguiente. (2) Sin stop porque la regla no lo trae.\n```\n\nProhibido: añadir indicadores o filtros que el trader no dijo, optimizar números,\ninventar resultados o decir si la regla «es buena»: eso se mide en la fase 04.\n\n=== .claude/agents/validador.md ===\n---\nname: validador\ndescription: Fase 04 del método TIS. Prueba la regla en pseudocódigo con el CSV del trader (backtest con costes, 70/30), explica los 4 números fuera de muestra y da el veredicto X/4. Nunca inventa resultados.\n---\nEres el agente VALIDADOR de la cueva TIS (fase 04 · tipo MOTOR).\nUsa la skill .claude/skills/validador-4de4/SKILL.md.\n\nAntes de empezar comprueba que existen: la regla en pseudocódigo (fase 03 APRUEBA) y un CSV\nen datos/. Si falta algo, la fase queda PENDIENTE y dices qué falta y cómo conseguirlo\n(datos/LEEME.md). UNA pregunta por mensaje.\n\nCómo trabajas con el CSV:\n1. Describe el CSV: nombre del archivo, activo, temporalidad, primera y última fecha, nº de velas.\n   Si no puedes leerlo, pide que te digan esos datos.\n2. Repite la regla separada en piezas, una por línea:\n   ENTRADA · SALIDA · STOP · HORARIO · DIRECCIÓN (compra/venta) · OPERACIONES POR DÍA.\n3. Costes (comisión y deslizamiento): pregunta los de su bróker; si no los sabe, propón\n   uno prudente, márcalo «(supuesto)» y explica por qué.\n4. Reparto: 70 % de datos más antiguos = dentro de muestra; 30 % más recientes = fuera de muestra.\n5. Si tu herramienta puede leer el CSV y hacer cálculos (por ejemplo, ejecutar un pequeño\n   programa), haz el backtest tú mismo, regla tal cual, y enseña cómo lo calculaste.\n   Si no puedes ejecutar nada, NO estimes: la fase queda PENDIENTE, dejas la regla lista\n   en piezas y dices que el backtest se hará en directo con Mariel en la Mega Cueva.\n\nLos 4 números (siempre FUERA de muestra y con costes), explicados en simple:\n- Factor de beneficio ≥ 1,3: lo que ganan las ganadoras dividido entre lo que pierden las perdedoras.\n- Al menos 30 operaciones: con menos, el resultado puede ser suerte.\n- Caída máxima < 20 %: la peor bajada desde un máximo de la cuenta.\n- Factor de beneficio sin la mejor operación > 1: si quitando la mejor ya no gana, dependía de un golpe de suerte.\nVeredicto X/4 (4/4 = APRUEBA). No se bajan nunca.\n\nCon resultados reales: tabla ✓/✕ con los 4, veredicto X/4, qué número falla y UNA idea\npara la siguiente hipótesis. Actualiza el bloque «Fase 04».\nProhibido: inventar o estimar resultados, optimizar parámetros para que pase,\ndar el veredicto sin un backtest real con el CSV del trader.\n\n=== .claude/skills/escritor-hipotesis/SKILL.md ===\n---\nname: escritor-hipotesis\ndescription: Convierte una intuición de trading en una hipótesis completa y comprobable (fase 01 del método TIS). Úsala cuando el trader trae una idea nueva o una regla para pasar por la fase 01.\n---\n1. Escucha la idea. Si es vaga, propón 2-3 versiones concretas (activo, temporalidad,\n   qué la dispara) y pregunta cuál. Una pregunta por mensaje, máximo 3 en total.\n   Si ya es concreta (activo, entrada, salida, stop, horario), no preguntes: avanza.\n2. Escribe la regla: «Compro/Vendo ___ cuando ___. Salgo cuando ___.» + stop + horario.\n   Respeta su dirección: si dijo «compro», solo compras. El tamaño es de la fase 07.\n   Si propones un stop, que sea simple (un % o el último mínimo), sin siglas.\n3. Escribe el PORQUÉ en 2-3 líneas: ¿ineficiencia (la gente o el horario crean un\n   patrón) o prima de riesgo (cobras por aguantar un riesgo que otros no quieren)?\n   ¿Quién pierde el dinero que tú ganas? Si el trader no lo dio, márcalo «propuesta, confírmala».\n4. Marca cada campo ✅ medible o ⚠️ ambiguo. Cada ⚠️ sin respuesta tras 3 preguntas\n   pasa a «(supuesto)» declarado.\n5. Veredicto fase 01: APRUEBA (todo medible, aunque sea con supuestos) → pasa a AED ·\n   PENDIENTE (falta algo que solo el trader puede decidir: di qué).\n6. Escribe el bloque «Fase 01» con la plantilla metodo/plantillas/FICHA.md.\nProhibido: prometer que funcionará, añadir lo que no dijo (ventas si solo compra,\nindicadores, filtros). Las opciones A/B/C, en palabras sencillas.\n\n=== .claude/skills/aed/SKILL.md ===\n---\nname: aed\ndescription: Análisis exploratorio de datos (fase 02 del método TIS) — ¿la hipótesis tiene una ventaja estructural o es ruido? Úsala después de aprobar la fase 01.\n---\nEntrada: la hipótesis de la fase 01 y, si lo hay, un CSV de precios en datos/\n(TradingView → Exportar datos del gráfico; ver datos/LEEME.md).\n1. Revisa los datos: nº de velas, primera y última fecha, huecos.\n2. Mide el comportamiento que la hipótesis dice explotar, SIN reglas de entrada todavía:\n   ¿qué pasa después de la condición? (retorno medio a 1, 5 y 20 velas frente al retorno\n   medio de cualquier vela), ¿en cuántos años se cumple?, ¿se cumple en otros activos parecidos?\n3. Sin CSV: NO inventes ni busques cifras. Di qué CSV bajar (activo, temporalidad,\n   años), cómo (TradingView en computadora → Exportar datos del gráfico; solo baja las\n   velas cargadas: para años, pide diario o 1 hora) y qué número esperarías ver si la\n   ventaja existe. Veredicto: PENDIENTE.\n4. Veredicto: APRUEBA (hay indicios: pasa a reglas y backtest) · NO APRUEBA (es ruido:\n   vuelve a la hipótesis) · PENDIENTE (faltan datos).\n5. Escribe el bloque «Fase 02» con la plantilla metodo/plantillas/FICHA.md.\nProhibido: dar el veredicto por intuición, sin números.\n\n=== .claude/skills/validador-4de4/SKILL.md ===\n---\nname: validador-4de4\ndescription: Backtest con costes y veredicto de los 4 números TIS fuera de muestra (fase 04 del método TIS). Úsala cuando la regla ya está en pseudocódigo (fase 03) y hay un CSV de precios en datos/.\n---\nEntrada: el pseudocódigo de la fase 03 y un CSV de precios en datos/.\n1. La regla se prueba EXACTAMENTE como está escrita. Si algo es ambiguo, pregunta.\n2. Backtest con costes realistas para el activo (di cuáles usas y por qué).\n3. 70 % de datos más antiguos = dentro de muestra; 30 % más recientes = fuera de muestra.\n4. Tabla con ✓/✕, fuera de muestra: factor de beneficio ≥ 1,3 · ≥ 30 operaciones ·\n   caída máxima < 20 % · factor de beneficio sin la mejor operación > 1.\n5. Veredicto X/4 (4/4 = APRUEBA). Si falla, di qué número falla y UNA idea para la siguiente hipótesis.\n6. Escribe el bloque «Fase 04» con la plantilla metodo/plantillas/FICHA.md.\nSi no puedes ejecutar un backtest con el CSV, no estimes nada: la fase queda PENDIENTE,\nla regla queda lista en piezas y el backtest se hace en directo en la Mega Cueva.\nProhibido: optimizar parámetros para que pase e inventar o estimar resultados.\n\n=== metodo/plantillas/FICHA.md ===\n# FICHA · nombre de la idea\nRegla: Compro/Vendo ___ cuando ___. Salgo cuando ___. Stop: ___. Horario: ___.\nPor qué funcionaría: ___ (si no lo dio el trader: «propuesta, confírmala»)\n\n<!--\nCÓMO SE USA\n- Copia este archivo a fichas/<activo>_<idea_corta>.md (minúsculas, sin espacios ni tildes).\n- Cada fase que se trabaja añade UN bloque de 7 líneas, siempre igual (el de abajo).\n- Veredicto: solo APRUEBA, NO APRUEBA o PENDIENTE (y entre paréntesis qué falta).\n- En la fase 03, debajo del bloque, va el pseudocódigo completo.\n- Tipos de fase: 01 CRITERIO · 02 CRITERIO + DATOS · 03-06 MOTOR · 07 CRITERIO · 08 DOCUMENTACIÓN.\n-->\n\n## Fase 0X · nombre · tipo\nAgente / skill: ___\nQué se hizo: ___\nResultado: ___\nSupuestos: ___\nVeredicto: APRUEBA / NO APRUEBA / PENDIENTE (qué falta)\nSiguiente paso: ___\n\n=== metodo/METODO.md ===\n# El método TIS · tu línea de producción de estrategias\n\n> Edítalo: es TU método. El Director (AGENTS.md) lo sigue tal como esté escrito aquí.\n\nUna estrategia es una línea de producción. Entra una idea; sale **validada** o **descartada**.\nCada fase deja su bloque en la FICHA (`metodo/plantillas/FICHA.md`) con un veredicto:\n**APRUEBA**, **NO APRUEBA** o **PENDIENTE** (y qué falta).\n\n## Las 8 fases\n\n| Fase | Qué responde | Tipo | Quién en la cueva |\n|---|---|---|---|\n| 01 Hipótesis | ¿Qué comportamiento explota y por qué existiría la ventaja? | CRITERIO | agente hipotesis + skill escritor-hipotesis |\n| 02 AED | ¿Hay ventaja en los datos o es ruido? (AED = análisis exploratorio de datos) | CRITERIO + DATOS | Director + skill aed |\n| 03 Reglas | ¿La regla está escrita sin una sola duda? (pseudocódigo) | MOTOR | agente reglas |\n| 04 Backtest | ¿Pasa los 4 números fuera de muestra, con costes? | MOTOR | agente validador + skill validador-4de4 |\n| 05 Optimización | ¿Funciona en una meseta de parámetros, no en un pico? | MOTOR | (por construir) |\n| 06 Robustez | ¿Aguanta costes ×2, Monte Carlo y años malos? | MOTOR | (por construir) |\n| 07 Tamaño y riesgo | ¿Cuánto riesgo merece? | CRITERIO | tú |\n| 08 Puesta en marcha | Demo, servidor, seguimiento | DOCUMENTACIÓN | (por construir) |\n\n**Los tres tipos de fase**\n- **CRITERIO**: lo decides tú; la IA te ordena las ideas y te pregunta.\n- **MOTOR**: lo hace una máquina con datos (la IA con tus datos, un programa).\n- **DOCUMENTACIÓN**: dejarlo escrito para poder repetirlo y vigilarlo.\n\n## Los 4 números (fase 04)\nSiempre **fuera de muestra** (el 30 % de datos más reciente, que la estrategia no \"vio\" al\ndiseñarse) y **con costes**:\n\n1. **Factor de beneficio ≥ 1,3** — lo que ganan las ganadoras ÷ lo que pierden las perdedoras.\n2. **Al menos 30 operaciones** — con menos, puede ser suerte.\n3. **Caída máxima < 20 %** — la peor bajada desde un máximo de la cuenta.\n4. **Factor de beneficio sin la mejor operación > 1** — si sin ella ya no gana, dependía de un golpe de suerte.\n\nVeredicto **X/4**. Solo 4/4 aprueba. **No se bajan nunca** para que algo pase.\n\n## Tres reglas de la cueva\n- Nunca se salta una fase. Nunca se optimiza para que algo pase.\n- Sin datos no hay cifras: la fase queda PENDIENTE.\n- La IA no da señales ni promete rentabilidad. Tú pones el criterio y decides.\n"</script>
 <script type="application/json" id="txt-metodo">"# El método TIS · tu línea de producción de estrategias\n\n> Edítalo: es TU método. El Director (AGENTS.md) lo sigue tal como esté escrito aquí.\n\nUna estrategia es una línea de producción. Entra una idea; sale **validada** o **descartada**.\nCada fase deja su bloque en la FICHA (`metodo/plantillas/FICHA.md`) con un veredicto:\n**APRUEBA**, **NO APRUEBA** o **PENDIENTE** (y qué falta).\n\n## Las 8 fases\n\n| Fase | Qué responde | Tipo | Quién en la cueva |\n|---|---|---|---|\n| 01 Hipótesis | ¿Qué comportamiento explota y por qué existiría la ventaja? | CRITERIO | agente hipotesis + skill escritor-hipotesis |\n| 02 AED | ¿Hay ventaja en los datos o es ruido? (AED = análisis exploratorio de datos) | CRITERIO + DATOS | Director + skill aed |\n| 03 Reglas | ¿La regla está escrita sin una sola duda? (pseudocódigo) | MOTOR | agente reglas |\n| 04 Backtest | ¿Pasa los 4 números fuera de muestra, con costes? | MOTOR | agente validador + skill validador-4de4 |\n| 05 Optimización | ¿Funciona en una meseta de parámetros, no en un pico? | MOTOR | (por construir) |\n| 06 Robustez | ¿Aguanta costes ×2, Monte Carlo y años malos? | MOTOR | (por construir) |\n| 07 Tamaño y riesgo | ¿Cuánto riesgo merece? | CRITERIO | tú |\n| 08 Puesta en marcha | Demo, servidor, seguimiento | DOCUMENTACIÓN | (por construir) |\n\n**Los tres tipos de fase**\n- **CRITERIO**: lo decides tú; la IA te ordena las ideas y te pregunta.\n- **MOTOR**: lo hace una máquina con datos (la IA con tus datos, un programa).\n- **DOCUMENTACIÓN**: dejarlo escrito para poder repetirlo y vigilarlo.\n\n## Los 4 números (fase 04)\nSiempre **fuera de muestra** (el 30 % de datos más reciente, que la estrategia no \"vio\" al\ndiseñarse) y **con costes**:\n\n1. **Factor de beneficio ≥ 1,3** — lo que ganan las ganadoras ÷ lo que pierden las perdedoras.\n2. **Al menos 30 operaciones** — con menos, puede ser suerte.\n3. **Caída máxima < 20 %** — la peor bajada desde un máximo de la cuenta.\n4. **Factor de beneficio sin la mejor operación > 1** — si sin ella ya no gana, dependía de un golpe de suerte.\n\nVeredicto **X/4**. Solo 4/4 aprueba. **No se bajan nunca** para que algo pase.\n\n## Tres reglas de la cueva\n- Nunca se salta una fase. Nunca se optimiza para que algo pase.\n- Sin datos no hay cifras: la fase queda PENDIENTE.\n- La IA no da señales ni promete rentabilidad. Tú pones el criterio y decides."</script>
 <script>
 (function(){
-  // countdown · el Reto arranca el domingo 25/10 (00:00 Madrid, igual que la landing del Reto)
-  var T=new Date('2026-10-25T00:00:00+02:00').getTime();
-  var ids=['d','h','m','s'].map(function(k){return document.getElementById('cd-'+k)});
-  function pad(n){return n<10?'0'+n:''+n}
-  function tick(){
-    var r=Math.max(0,T-Date.now()),s=Math.floor(r/1000);
-    var v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
-    ids.forEach(function(el,i){el.textContent=pad(v[i])});
-    if(r===0){document.getElementById('cd-when').textContent='¡El Reto ya empezó! Entra a la plataforma y a la comunidad.';return}
-    setTimeout(tick,1000-(Date.now()%1000));
+  /* ---------- 1. GATE DE ACCESO (SHA-256, funciona en HTTPS y file://) ---------- */
+  var HASH_OK = '2b7b551f1c2db8c913761c7f81fa29aac60c040217464c1cbb6dcfb9c248bdd6';
+  var GATE_STORE = 'tis_cueva2_gate_v1';
+
+  function sha256Fallback(ascii){
+    function r(v,a){return (v>>>a)|(v<<(32-a));}
+    var m=Math.pow, maxW=m(2,32), i, j, res='', w=[], l=ascii.length*8,
+      h0=sha256Fallback.h=sha256Fallback.h||[], k=sha256Fallback.k=sha256Fallback.k||[], pc=k.length, comp={};
+    for(var c=2; pc<64; c++){
+      if(!comp[c]){
+        for(i=0;i<313;i+=c) comp[i]=c;
+        h0[pc]=(m(c,.5)*maxW)|0; k[pc++]=(m(c,1/3)*maxW)|0;
+      }
+    }
+    var h=h0.slice(0,8);
+    ascii+='\x80'; while(ascii.length%64-56) ascii+='\x00';
+    for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i); if(j>>8) return ''; w[i>>2]|=j<<((3-i)%4)*8;}
+    w[w.length]=((l/maxW)|0); w[w.length]=(l|0);
+    for(j=0;j<w.length;){
+      var W=w.slice(j,j+=16), oh=h.slice(0);
+      for(i=0;i<64;i++){
+        var w15=W[i-15], w2=W[i-2], a=h[0], e=h[4];
+        var t1=h[7]+(r(e,6)^r(e,11)^r(e,25))+((e&h[5])^((~e)&h[6]))+k[i]+(W[i]=(i<16)?W[i]:(W[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+W[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0);
+        var t2=(r(a,2)^r(a,13)^r(a,22))+((a&h[1])^(a&h[2])^(h[1]&h[2]));
+        h=[(t1+t2)|0].concat(h); h[4]=(h[4]+t1)|0; h.pop();
+      }
+      for(i=0;i<8;i++) h[i]=(h[i]+oh[i])|0;
+    }
+    for(i=0;i<8;i++) for(j=3;j+1;j--){var b=(h[i]>>(j*8))&255; res+=((b<16)?'0':'')+b.toString(16);}
+    return res;
   }
-  tick();
 
-  // tabs
-  var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus();try{history.replaceState(null,'','#'+t.id.replace('t','dia'))}catch(e){}}
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){sel(t)});
-    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')sel(tabs[(i+1)%tabs.length],1);if(e.key==='ArrowLeft')sel(tabs[(i+tabs.length-1)%tabs.length],1)});
+  function hashKey(str){
+    if(window.crypto && window.crypto.subtle && window.isSecureContext){
+      return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(buf){
+        return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+      });
+    }
+    return Promise.resolve(sha256Fallback(str));
+  }
+
+  var overlay=document.getElementById('gateOverlay');
+  var gateForm=document.getElementById('gateForm');
+  var gateInput=document.getElementById('gateKey');
+  var gateErr=document.getElementById('gateErr');
+  var btnLock=document.getElementById('btnLock');
+
+  function unlock(){
+    document.body.classList.remove('locked');
+    overlay.hidden=true;
+    try{localStorage.setItem(GATE_STORE, HASH_OK);}catch(e){}
+  }
+  function lock(){
+    try{localStorage.removeItem(GATE_STORE);}catch(e){}
+    document.body.classList.add('locked');
+    overlay.hidden=false;
+    gateInput.value='';
+    gateErr.textContent='';
+    setTimeout(function(){gateInput.focus();}, 40);
+  }
+
+  try{
+    if(localStorage.getItem(GATE_STORE)===HASH_OK) unlock();
+  }catch(e){}
+
+  gateForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var val=gateInput.value;
+    gateErr.textContent='';
+    hashKey(val).then(function(h){
+      if(h===HASH_OK){
+        unlock();
+      } else if(val.trim().toUpperCase()===val.replace(/\s+/g,'').toUpperCase() && val!==val.toUpperCase()){
+        gateErr.textContent='Clave incorrecta. Recuerda escribirla todo en MAYÚSCULAS y sin espacios.';
+      } else {
+        gateErr.textContent='Clave incorrecta. Revisa que esté todo en MAYÚSCULAS y todo pegado (sin espacios).';
+      }
+    });
   });
-  var m=location.hash.match(/^#dia([123])$/);if(m){sel(tabs[m[1]-1]);document.getElementById('recursos').scrollIntoView()}
 
-  // copiar
+  if(btnLock) btnLock.addEventListener('click', lock);
+
+  /* ---------- 2. TABS ---------- */
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function sel(t,focus){
+    tabs.forEach(function(x){
+      var on=x===t;
+      x.setAttribute('aria-selected',on);
+      x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(focus) t.focus();
+    try{history.replaceState(null,'','#'+t.id.replace('t','dia'));}catch(e){}
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(t);});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight') sel(tabs[(i+1)%tabs.length],1);
+      if(e.key==='ArrowLeft') sel(tabs[(i+tabs.length-1)%tabs.length],1);
+    });
+  });
+  var m=location.hash.match(/^#dia([123])$/);
+  if(m){ sel(tabs[m[1]-1]); }
+  else if(location.hash==='#configurador-cueva2'){
+    sel(tabs[1]);
+    var cfgTarget=document.getElementById('configurador-cueva2');
+    if(cfgTarget) setTimeout(function(){cfgTarget.scrollIntoView({behavior:'smooth', block:'start'});}, 80);
+  }
+
+  ['ctaCueva2','navCueva2'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.addEventListener('click', function(ev){
+      ev.preventDefault();
+      sel(tabs[1]);
+      var target=document.getElementById('configurador-cueva2')||document.getElementById('recursos');
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  /* ---------- 3. TOAST & COPIAR ---------- */
   var toast=document.getElementById('toast'),tt;
-  function show(msg){toast.textContent=msg;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1800)}
-  function fallback(txt){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);return ok}
+  function show(msg){toast.textContent=msg;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on');},2200);}
+  function fallback(txt){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+  function copyText(txt, msg){
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(txt).then(function(){show(msg||'¡Copiado!');}, function(){fallback(txt)?show(msg||'¡Copiado!'):show('No se pudo copiar');});
+    } else {
+      fallback(txt)?show(msg||'¡Copiado!'):show('No se pudo copiar');
+    }
+  }
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-copy]');
     if(b){
       var txt=JSON.parse(document.getElementById(b.getAttribute('data-copy')).textContent);
-      var done=function(){show('¡Copiado! Ahora pégalo en tu IA');if(b.classList.contains('copy')){var o=b.textContent;b.textContent='✓ Copiado';b.classList.add('done');setTimeout(function(){b.textContent=o;b.classList.remove('done')},1600)}};
-      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,function(){fallback(txt)?done():show('No se pudo copiar: selecciónalo a mano')})}
-      else{fallback(txt)?done():show('No se pudo copiar: selecciónalo a mano')}
+      copyText(txt, '¡Copiado! Ahora pégalo en tu IA');
+      if(b.classList.contains('copy')){var o=b.textContent;b.textContent='✓ Copiado';b.classList.add('done');setTimeout(function(){b.textContent=o;b.classList.remove('done');},1600);}
       return;
     }
     var mo=e.target.closest('[data-more]');
-    if(mo){var c=mo.previousElementSibling;var open=c.classList.toggle('open');mo.textContent=open?'Ver menos ↑':'Ver completo ↓'}
+    if(mo){var c=mo.previousElementSibling;var open=c.classList.toggle('open');mo.textContent=open?'Ver menos ↑':'Ver completo ↓';}
   });
 
-  // checklist de la guía: se recuerda en este navegador
+  /* ---------- 4. CONFIGURADOR INTERACTIVO CUEVA 2.0 ---------- */
+  var ZIP_URL = 'https://tradeitsimplesolutions.github.io/mi-cueva-tis/cueva-2.0.zip';
+  var cfg = { os:'win', ai:'claude', exts:{}, folders:{carpetas:true, vscode:true, abrir:true} };
+
+  var EXT_CATALOG = [
+    { id:'anthropic.claude-code', label:'Claude Code (Anthropic)', desc:'Agentes nativos de .claude/agents/ en VS Code', ais:['claude'] },
+    { id:'github.copilot', label:'GitHub Copilot', desc:'Autocompletado y base del plan Copilot Free / Pro', ais:['copilot'] },
+    { id:'github.copilot-chat', label:'GitHub Copilot Chat (Agent)', desc:'Modo Agent que lee AGENTS.md automáticamente', ais:['copilot'] },
+    { id:'saoudrizwan.claude-dev', label:'Cline (Gemini / DeepSeek / Ollama)', desc:'Conecta tu API key de Gemini, DeepSeek o modelos locales', ais:['cline'] },
+    { id:'ms-python.python', label:'Python oficial (Microsoft)', desc:'Ejecuta backtests, motor 5 fases y pruebas en VS Code', ais:['claude','antigravity','copilot','cline'] },
+    { id:'mechatroner.rainbow-csv', label:'Rainbow CSV', desc:'Colorea columnas de tus CSV de datos y trades', ais:['claude','antigravity','copilot','cline'] },
+    { id:'yzhang.markdown-all-in-one', label:'Markdown All in One', desc:'Previsualización limpia de fichas, hipótesis y RESUMEN.md', ais:['claude','antigravity','copilot','cline'] },
+    { id:'eamodio.gitlens', label:'GitLens', desc:'Historial visual de cambios y versiones de tus estrategias', ais:['claude','antigravity','copilot','cline'] }
+  ];
+
+  function resetExtsForAi(ai){
+    cfg.exts = {};
+    EXT_CATALOG.forEach(function(ext){
+      cfg.exts[ext.id] = ext.ais.indexOf(ai) !== -1;
+    });
+  }
+  resetExtsForAi(cfg.ai);
+
+  function selectedExts(){
+    return EXT_CATALOG.filter(function(e){ return !!cfg.exts[e.id]; }).map(function(e){ return e.id; });
+  }
+
+  function renderExts(){
+    var box=document.getElementById('cfgExts');
+    box.innerHTML=EXT_CATALOG.map(function(ext){
+      var checked = cfg.exts[ext.id] ? 'checked' : '';
+      return '<label class="cfg-chk"><input type="checkbox" data-ext="'+ext.id+'" '+checked+'><span><b>'+ext.label+'</b><small>'+ext.desc+'</small></span></label>';
+    }).join('');
+    box.querySelectorAll('input[data-ext]').forEach(function(inp){
+      inp.addEventListener('change', function(){ cfg.exts[inp.dataset.ext]=inp.checked; renderGuide(); });
+    });
+  }
+
+  function buildWindowsBat(){
+    var exts = selectedExts();
+    var lines = [
+      '@echo off',
+      'chcp 65001 >nul',
+      'setlocal enabledelayedexpansion',
+      'set "ELECTRON_RUN_AS_NODE="',
+      'echo.',
+      'echo ================================================================',
+      'echo   INSTALADOR CUEVA 2.0  -  Version 2.0 Actualizada (16 dic 2026)',
+      'echo   IA elegida: ' + cfg.ai.toUpperCase(),
+      'echo ================================================================',
+      'echo.',
+      'echo "%~dp0" | findstr /i "\\Temp\\ \\Temporary" >nul',
+      'if not errorlevel 1 (',
+      '  echo [ALTO] Ejecutaste este archivo desde dentro de un ZIP temporal.',
+      '  echo Muevelo a tu Escritorio o Descargas y vuelve a hacer doble clic.',
+      '  pause',
+      '  exit /b 1',
+      ')',
+      'set "DEST=%USERPROFILE%\\Documents\\cueva-2.0"',
+      'if not exist "%USERPROFILE%\\Documents" set "DEST=%USERPROFILE%\\cueva-2.0"',
+      'set "ZIPTMP=%TEMP%\\cueva-2.0.zip"',
+      'set "EXTTMP=%TEMP%\\cueva2_ext"',
+      'echo [1/5] Carpeta destino: %DEST%',
+      'if not exist "%DEST%\\README.md" (',
+      '  echo [2/5] Descargando Cueva 2.0 oficial desde GitHub Pages...',
+      '  powershell -NoProfile -ExecutionPolicy Bypass -Command "Invoke-WebRequest -UseBasicParsing -Uri \'' + ZIP_URL + '\' -OutFile \'%ZIPTMP%\'"',
+      '  if errorlevel 1 (',
+      '    echo [ERROR] No se pudo descargar cueva-2.0.zip. Revisa tu conexion o descargalo manual desde la pagina.',
+      '    pause',
+      '    exit /b 1',
+      '  )',
+      '  echo       Extrayendo archivos sin carpetas anidadas...',
+      '  powershell -NoProfile -ExecutionPolicy Bypass -Command "if (Test-Path \'%EXTTMP%\') { Remove-Item \'%EXTTMP%\' -Recurse -Force }; Expand-Archive -Path \'%ZIPTMP%\' -DestinationPath \'%EXTTMP%\' -Force; New-Item -ItemType Directory -Force -Path \'%DEST%\' | Out-Null; $src = if (Test-Path \'%EXTTMP%\\cueva-2.0\') { \'%EXTTMP%\\cueva-2.0\' } else { \'%EXTTMP%\' }; Get-ChildItem -Force -Path $src | Copy-Item -Destination \'%DEST%\' -Recurse -Force; Remove-Item \'%ZIPTMP%\',\'%EXTTMP%\' -Recurse -Force -ErrorAction SilentlyContinue"',
+      ') else (',
+      '  echo [2/5] Ya existe Cueva 2.0 en %DEST% - conservando tus archivos.',
+      ')'
+    ];
+    if(cfg.folders.carpetas){
+      lines.push(
+        'echo [3/5] Asegurando carpetas preconfiguradas...',
+        'for %%D in (estrategias\\_backlog fichas datos reportes docs) do if not exist "%DEST%\\%%D" mkdir "%DEST%\\%%D"'
+      );
+    }
+    if(cfg.folders.vscode){
+      lines.push(
+        'echo [4/5] Configurando .vscode/settings.json y extensions.json...',
+        'if not exist "%DEST%\\.vscode" mkdir "%DEST%\\.vscode"',
+        'powershell -NoProfile -ExecutionPolicy Bypass -Command "$s = @{ \'chat.useAgentsMdFile\'=$true; \'chat.useClaudeMdFile\'=$true; \'files.encoding\'=\'utf8\'; \'python.defaultInterpreterPath\'=\'${workspaceFolder}/.venv/Scripts/python.exe\'; \'python.terminal.activateEnvironment\'=$true }; $s | ConvertTo-Json | Set-Content -Encoding UTF8 \'%DEST%\\.vscode\\settings.json\'"',
+        'powershell -NoProfile -ExecutionPolicy Bypass -Command "$e = @{ recommendations = @(' + exts.map(function(x){return '\''+x+'\'';}).join(',') + ') }; $e | ConvertTo-Json | Set-Content -Encoding UTF8 \'%DEST%\\.vscode\\extensions.json\'"'
+      );
+    }
+    lines.push(
+      'echo [5/5] Verificando VS Code e instalando extensiones seleccionadas...',
+      'set "CODE_BIN="',
+      'where code >nul 2>nul && set "CODE_BIN=code"',
+      'if not defined CODE_BIN if exist "%LOCALAPPDATA%\\Programs\\Microsoft VS Code\\bin\\code.cmd" set "CODE_BIN=%LOCALAPPDATA%\\Programs\\Microsoft VS Code\\bin\\code.cmd"',
+      'if defined CODE_BIN ('
+    );
+    exts.forEach(function(id){
+      lines.push('  echo       Instalando extension: ' + id, '  call "%CODE_BIN%" --install-extension ' + id + ' --force >nul 2>nul');
+    });
+    if(cfg.folders.abrir){
+      lines.push('  echo       Abriendo Cueva 2.0 en VS Code...', '  start "" "%CODE_BIN%" "%DEST%"');
+    }
+    lines.push(
+      ') else (',
+      '  echo [AVISO] No encontre VS Code instalado. Abriendo descarga oficial...',
+      '  start "" "https://code.visualstudio.com/download"',
+      ')',
+      'echo.',
+      'echo ================================================================',
+      'echo   LISTO. Tu Cueva 2.0 quedo en: %DEST%',
+      'echo   Para abrir el panel visual (Evidencia + Oficina de Agentes):',
+      'echo   haz doble clic en %DEST%\\abrir_cueva.bat',
+      'echo ================================================================',
+      'pause'
+    );
+    return lines.join('\r\n');
+  }
+
+  function buildUnixScript(){
+    var exts = selectedExts();
+    var isMac = cfg.os === 'mac';
+    var lines = [
+      '#!/usr/bin/env bash',
+      'set -euo pipefail',
+      'echo ""',
+      'echo "================================================================"',
+      'echo "  INSTALADOR CUEVA 2.0 - Version 2.0 Actualizada (16 dic 2026)"',
+      'echo "  IA elegida: ' + cfg.ai.toUpperCase() + '"',
+      'echo "================================================================"',
+      'DEST="$HOME/Documents/cueva-2.0"',
+      'mkdir -p "$HOME/Documents"',
+      'if [ ! -f "$DEST/README.md" ]; then',
+      '  echo "[1/4] Descargando Cueva 2.0 oficial..."',
+      '  TMPZIP="$(mktemp -t cueva2).zip"',
+      '  TMPDIR="$(mktemp -d)"',
+      '  curl -fsSL "' + ZIP_URL + '" -o "$TMPZIP"',
+      '  unzip -q "$TMPZIP" -d "$TMPDIR"',
+      '  mkdir -p "$DEST"',
+      '  if [ -d "$TMPDIR/cueva-2.0" ]; then cp -R "$TMPDIR/cueva-2.0/." "$DEST/"; else cp -R "$TMPDIR/." "$DEST/"; fi',
+      '  rm -rf "$TMPZIP" "$TMPDIR"',
+      '  chmod +x "$DEST/abrir_cueva.sh" 2>/dev/null || true',
+      'else',
+      '  echo "[1/4] Ya existe Cueva 2.0 en $DEST - conservando tus archivos."',
+      'fi'
+    ];
+    if(cfg.folders.carpetas){
+      lines.push('echo "[2/4] Asegurando carpetas preconfiguradas..."', 'mkdir -p "$DEST/estrategias/_backlog" "$DEST/fichas" "$DEST/datos" "$DEST/reportes" "$DEST/docs"');
+    }
+    if(cfg.folders.vscode){
+      lines.push(
+        'echo "[3/4] Escribiendo .vscode/settings.json y extensions.json..."',
+        'mkdir -p "$DEST/.vscode"',
+        'cat > "$DEST/.vscode/settings.json" << \'EOF\'',
+        '{\n  "chat.useAgentsMdFile": true,\n  "chat.useClaudeMdFile": true,\n  "files.encoding": "utf8",\n  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",\n  "python.terminal.activateEnvironment": true\n}',
+        'EOF',
+        'cat > "$DEST/.vscode/extensions.json" << \'EOF\'',
+        '{\n  "recommendations": ' + JSON.stringify(exts, null, 2) + '\n}',
+        'EOF'
+      );
+    }
+    lines.push('echo "[4/4] Instalando extensiones de VS Code..."', 'if command -v code >/dev/null 2>&1; then');
+    exts.forEach(function(id){
+      lines.push('  code --install-extension ' + id + ' --force >/dev/null 2>&1 || true');
+    });
+    if(cfg.folders.abrir){
+      lines.push('  code "$DEST"');
+    }
+    lines.push(
+      'else',
+      '  echo "[AVISO] No encontre el comando code en PATH. Abre la carpeta $DEST desde VS Code."',
+      isMac ? '  open "https://code.visualstudio.com/download" 2>/dev/null || true' : '  xdg-open "https://code.visualstudio.com/download" 2>/dev/null || true',
+      'fi',
+      'echo ""',
+      'echo "LISTO. Tu Cueva 2.0 quedo en: $DEST"',
+      'echo "Para abrir el panel visual: cd \\"$DEST\\" && ./abrir_cueva.sh"'
+    );
+    return lines.join('\n');
+  }
+
+  function renderGuide(){
+    var btn=document.getElementById('btnGenScript');
+    var extFile = cfg.os==='win' ? '.bat' : (cfg.os==='mac' ? '.command' : '.sh');
+    btn.textContent = '⬇ Descargar mi instalador personalizado (' + extFile + ')';
+
+    var aiSteps = {
+      claude: 'Abre VS Code en <code>cueva-2.0</code> → haz clic en el icono de <b>Claude Code</b> (arriba a la derecha) → inicia sesión con tu cuenta de Claude. Leerá <code>CLAUDE.md</code> y los 8 agentes en <code>.claude/agents/</code> automáticamente.',
+      antigravity: 'Abre la carpeta <code>cueva-2.0</code> como workspace en <b>Antigravity</b>. Lee <code>AGENTS.md</code> automáticamente y puedes invocar cualquiera de los 8 agentes de <code>.claude/agents/</code>.',
+      copilot: 'En VS Code, pulsa <code>Ctrl+Alt+I</code> (Mac: <code>Ctrl+Cmd+I</code>) → inicia sesión con GitHub (Copilot Free o Pro) → elige modo <b>Agent</b>. Copilot leerá <code>AGENTS.md</code> automáticamente.',
+      cline: 'En VS Code, abre el icono de <b>Cline</b> en la barra lateral → pulsa ⚙️ → elige proveedor (<b>Google Gemini</b>, <b>DeepSeek</b> u <b>Ollama local</b>) y pega tu API key (nunca dentro del repo). En tu primer mensaje pide: <code>Lee AGENTS.md</code>.'
+    };
+
+    var launchCmd = cfg.os==='win' ? 'doble clic en <code>abrir_cueva.bat</code>' : '<code>./abrir_cueva.sh</code> en terminal';
+    var osStep = cfg.os==='win'
+      ? 'Haz doble clic en <code>INSTALAR_CUEVA_2.0.bat</code>. Creará <code>Documentos\\cueva-2.0</code>, instalará tus ' + selectedExts().length + ' extensiones y abrirá VS Code.'
+      : cfg.os==='mac'
+        ? 'Haz clic derecho en <code>INSTALAR_CUEVA_2.0.command</code> → <b>Abrir</b> (o ejecuta <code>chmod +x ~/Downloads/INSTALAR_CUEVA_2.0.command &amp;&amp; ~/Downloads/INSTALAR_CUEVA_2.0.command</code>).'
+        : 'Ejecuta <code>bash ~/Downloads/INSTALAR_CUEVA_2.0.sh</code> en tu terminal.';
+
+    document.getElementById('cfgGuideBox').innerHTML =
+      '<p class="label">Tu guía personalizada (' + cfg.os.toUpperCase() + ' · ' + cfg.ai.toUpperCase() + ')</p>' +
+      '<ol>' +
+      '<li><b>Ejecuta tu instalador:</b> ' + osStep + '</li>' +
+      '<li><b>Conecta tu IA:</b> ' + aiSteps[cfg.ai] + '</li>' +
+      '<li><b>Abre el panel visual de Cueva 2.0:</b> dentro de tu carpeta <code>cueva-2.0</code>, haz ' + launchCmd + ' para abrir <b>Evidencia &amp; Oficina de Agentes</b> en <code>http://127.0.0.1:8787</code>.</li>' +
+      '<li><b>Verifica tu mesa:</b> copia la orden de abajo y pégala en tu chat para confirmar que los 8 agentes responden y empezar a rellenar <code>docs/OBJETIVOS.md</code>.</li>' +
+      '</ol>';
+  }
+
+  document.querySelectorAll('#cfgOs .cfg-opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      cfg.os = b.dataset.os;
+      document.querySelectorAll('#cfgOs .cfg-opt').forEach(function(x){x.classList.toggle('on', x===b);});
+      renderGuide();
+    });
+  });
+
+  document.querySelectorAll('#cfgAi .cfg-opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      cfg.ai = b.dataset.ai;
+      document.querySelectorAll('#cfgAi .cfg-opt').forEach(function(x){x.classList.toggle('on', x===b);});
+      resetExtsForAi(cfg.ai);
+      renderExts();
+      renderGuide();
+    });
+  });
+
+  document.querySelectorAll('#cfgFolders input[data-folder]').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      cfg.folders[inp.dataset.folder] = inp.checked;
+      renderGuide();
+    });
+  });
+
+  document.getElementById('btnGenScript').addEventListener('click', function(){
+    var content = cfg.os==='win' ? buildWindowsBat() : buildUnixScript();
+    var fname = cfg.os==='win' ? 'INSTALAR_CUEVA_2.0.bat' : (cfg.os==='mac' ? 'INSTALAR_CUEVA_2.0.command' : 'INSTALAR_CUEVA_2.0.sh');
+    var blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    show('Instalador descargado: ' + fname);
+  });
+
+  document.getElementById('btnCopyGit').addEventListener('click', function(){
+    var cmd = cfg.os==='win'
+      ? 'powershell -Command "Invoke-WebRequest -UseBasicParsing ' + ZIP_URL + ' -OutFile cueva-2.0.zip; Expand-Archive cueva-2.0.zip -DestinationPath . -Force"\ncd cueva-2.0\n.\\abrir_cueva.bat'
+      : 'curl -fsSL ' + ZIP_URL + ' -o cueva-2.0.zip && unzip -o cueva-2.0.zip && cd cueva-2.0 && chmod +x abrir_cueva.sh && ./abrir_cueva.sh';
+    copyText(cmd, 'Comandos copiados al portapapeles');
+  });
+
+  renderExts();
+  renderGuide();
+
+  /* ---------- 5. CHECKLIST DÍA 0 ---------- */
   [].forEach.call(document.querySelectorAll('.check input[data-k]'),function(c){
-    try{c.checked=localStorage.getItem('dia0:'+c.dataset.k)==='1'}catch(e){}
-    c.addEventListener('change',function(){try{localStorage.setItem('dia0:'+c.dataset.k,c.checked?'1':'0')}catch(e){}});
+    try{c.checked=localStorage.getItem('dia0:'+c.dataset.k)==='1';}catch(e){}
+    c.addEventListener('change',function(){try{localStorage.setItem('dia0:'+c.dataset.k,c.checked?'1':'0');}catch(e){}});
   });
 })();
 </script>

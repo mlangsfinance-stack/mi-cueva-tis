@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Descarga tu Cueva TIS · Mega Cueva</title>
-<meta name="description" content="Tu cueva de trading con IA: un Director que conoce el método TIS, 4 agentes y 3 skills listos en una carpeta. Descárgala gratis.">
-<meta property="og:title" content="Descarga tu Cueva TIS · Mega Cueva">
-<meta property="og:description" content="Un Director que conoce el método TIS, 4 agentes y 3 skills. Le das tu idea y la pasa por las fases del método.">
+<title>Cueva 2.0 · Versión 2.0 Actualizada · Trade It Simple</title>
+<meta name="description" content="Cueva 2.0 (Versión 2.0 Actualizada · 16 de diciembre de 2026): tu mesa de trading sistemático con 8 agentes, 4 skills, motor de 5 fases, panel visual Evidencia + Oficina de Agentes y configurador interactivo.">
+<meta property="og:title" content="Cueva 2.0 · Versión 2.0 Actualizada · Trade It Simple">
+<meta property="og:description" content="Cueva 2.0: 8 agentes, 4 skills, motor de validación en 5 fases, panel visual interactivo y guía de configuración para Claude Code, Antigravity, Copilot o Cline.">
 <meta property="og:image" content="assets/mariel.jpg">
 <meta name="theme-color" content="#070A09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -453,15 +453,60 @@ footer p{max-width:90ch}
 .endcta h2 span{color:var(--signal)}
 .endcta .dl{text-align:left}
 @media (max-width:620px){.tree pre{font-size:12px;padding:16px}.pill-g{display:none}.dl{padding:18px;gap:14px}.dl-ic{width:52px;height:52px}}
+
+/* ---------- gate acceso ---------- */
+body.locked{overflow:hidden}
+body.locked header,body.locked main,body.locked footer{filter:blur(10px);pointer-events:none;user-select:none}
+.gate-overlay{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(7,10,9,.92);backdrop-filter:blur(16px)}
+.gate-overlay[hidden]{display:none}
+.gate-card{width:min(100%,460px);border:1px solid color-mix(in srgb,var(--signal) 42%,var(--line));border-radius:20px;background:var(--panel);padding:32px 28px;display:grid;gap:18px;box-shadow:0 32px 90px -24px rgba(0,0,0,.85)}
+.gate-ver{display:inline-flex;align-items:center;gap:8px;justify-self:start;font:600 11px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--signal);border:1px solid color-mix(in srgb,var(--signal) 45%,transparent);background:var(--signal-dim);padding:7px 11px;border-radius:999px}
+.gate-ver::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal)}
+.gate-card h2{font-size:clamp(26px,4vw,34px);line-height:1.02}
+.gate-card p{color:var(--muted);font-size:15px}
+.gate-form{display:grid;gap:12px}
+.gate-input{width:100%;padding:15px 16px;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--fg);font:700 18px/1.2 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;text-align:center}
+.gate-input:focus{outline:none;border-color:var(--signal);box-shadow:0 0 0 3px var(--signal-dim)}
+.gate-err{min-height:20px;color:var(--loss);font:600 13px/1.4 var(--f-mono)}
+.gate-hint{font:500 12px/1.5 var(--f-mono);color:var(--muted)}
+.ver-badge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;justify-self:start;font:600 12px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--signal);border:1px solid color-mix(in srgb,var(--signal) 45%,transparent);background:var(--signal-dim);padding:8px 13px;border-radius:999px}
+.ver-badge b{color:var(--fg);font-weight:700}
+.nav-lock{background:transparent;border:1px solid var(--line);color:var(--muted);font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:10px 12px;border-radius:8px;cursor:pointer}
+.nav-lock:hover{border-color:var(--amber);color:var(--amber)}
+.hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hub-card{display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);text-decoration:none;transition:border-color .2s,transform .2s}
+.hub-card:hover{border-color:var(--signal);transform:translateY(-3px)}
+.hub-card .hk{font:600 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--signal)}
+.hub-card h3{font-size:21px}
+.hub-card p{color:var(--muted);font-size:15px}
+.hub-card .hl{margin-top:auto;padding-top:10px;font:700 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+@media (max-width:860px){.hub-grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="gate-overlay" id="gateOverlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <img class="logo" src="assets/logo-tiss.png" width="900" height="280" alt="TISS · Trade It Simple Solutions" style="height:36px">
+    <span class="gate-ver">Versión 2.0 Actualizada · 16 de diciembre de 2026</span>
+    <h2 id="gateTitle">Acceso a Cueva 2.0</h2>
+    <p>Introduce la clave de acceso del bono para entrar a tu Cueva 2.0, el configurador interactivo y todos los recursos del Reto.</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <input class="gate-input" id="gateKey" type="text" placeholder="CLAVE DE ACCESO" autocapitalize="characters" spellcheck="false" required autofocus>
+      <div class="gate-err" id="gateErr" role="alert"></div>
+      <button class="btn btn-go" type="submit" style="width:100%">Entrar a Cueva 2.0</button>
+    </form>
+    <p class="gate-hint">Escríbela todo en MAYÚSCULAS y todo pegado (sin espacios).</p>
+  </div>
+</div>
+
 <header class="nav">
   <div class="wrap">
     <a href="#top" aria-label="Trade It Simple Solutions"><img class="logo" src="assets/logo-tiss.png" width="900" height="280" alt="TISS · Trade It Simple Solutions"></a>
     <div class="nav-r">
-      <span class="pill-g">MEGA CUEVA · DÍA 2</span>
-      <a class="btn btn-go" href="mi-cueva-tis.zip" download="mi-cueva-tis.zip">Descargar</a>
+      <span class="pill-g">VERSIÓN 2.0 ACTUALIZADA · 16 DIC 2026</span>
+      <a class="btn btn-ghost" href="kit/index.html#configurador-cueva2">Configurar Cueva 2.0</a>
+      <a class="btn btn-go" href="cueva-2.0.zip" download="cueva-2.0.zip">Descargar ZIP</a>
+      <button class="nav-lock" id="btnLock" type="button" title="Volver a pedir la clave">Bloquear</button>
     </div>
   </div>
 </header>
@@ -475,14 +520,19 @@ footer p{max-width:90ch}
   </svg>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="label">Mega Cueva · Día 2 · Tu cueva de trading con IA</p>
-      <h1>Monta tu <span class="g">Cueva TIS</span></h1>
-      <p class="promise">Un <em>Director</em> que conoce el método TIS, <em>4 agentes</em> y <em>3 skills</em>, listos en una carpeta. Le das tu idea y la pasa por las fases del método.</p>
-      <a class="dl" id="dlTop" href="mi-cueva-tis.zip" download="mi-cueva-tis.zip">
+      <span class="ver-badge">Versión 2.0 Actualizada · <b>16 de diciembre de 2026</b></span>
+      <h1>Tu nueva <span class="g">Cueva 2.0</span></h1>
+      <p class="promise">Sustituye la Cueva v1 por la versión completa: <em>8 agentes especializados</em>, <em>4 skills</em>, motor de validación en <em>5 fases</em>, panel visual <em>Evidencia + Oficina</em> y configurador personalizado.</p>
+      <a class="dl" id="dlTop" href="kit/index.html#configurador-cueva2">
   <span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg></span>
-  <span class="dl-tx"><b>Descarga tu Cueva TIS aquí</b><small>mi-cueva-tis.zip · 43 KB · Windows y Mac · gratis</small></span>
+  <span class="dl-tx"><b>Configurar y descargar Cueva 2.0</b><small>Elige tu SO, tu IA y extensiones → descarga tu instalador .bat / .command</small></span>
 </a>
-      <p class="dl-note">Funciona con <b>GitHub Copilot Free</b> (gratis), <b>Claude Code</b> o <b>DeepSeek</b>. La cueva no opera ni da señales: ordena tu trabajo para que cada idea pase por el método.</p>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="cueva-2.0.zip" download="cueva-2.0.zip">Descarga directa ZIP <small>(1,2 MB)</small></a>
+        <a class="btn btn-ghost" href="mailto:Angiereyes@tradeitsimplesolutions.com?subject=Solicitud%20de%20acceso%20GitHub%20para%20fork%20Cueva%202.0&body=Hola%20Angie%2C%0A%0ASolicito%20acceso%20al%20repositorio%20de%20Cueva%202.0%20para%20hacer%20fork.%0AMi%20usuario%20de%20GitHub%20es%3A%20%5BTU_USUARIO%5D%0A%0AGracias.">Solicitar acceso GitHub (Fork)</a>
+        <a class="btn btn-ghost" href="kit/index.html">Ver Kit completo + Tester</a>
+      </div>
+      <p class="dl-note">Funciona con <b>Claude Code</b>, <b>Antigravity</b>, <b>GitHub Copilot Free</b> o <b>Cline (Gemini / DeepSeek / Ollama)</b>. Ni la Cueva ni las IA operan ni dan señales: ordenan tu investigación bajo el método TIS.</p>
     </div>
     <div class="mx-wrap" id="mxWrap">
       <div class="mx" id="mx">
@@ -534,8 +584,8 @@ footer p{max-width:90ch}
         <span class="mx-cap l">Intuición</span>
         <span class="mx-cap r">Reglas</span>
       </div>
-      <div class="hud h1" aria-hidden="true"><span class="dot"></span>DIRECTOR · <b>ONLINE</b></div>
-      <div class="hud h2" aria-hidden="true">FICHA <b>✓ GUARDADA</b><br>FASE 01 · 02 · 03</div>
+      <div class="hud h1" aria-hidden="true"><span class="dot"></span>CUEVA 2.0 · <b>8 AGENTES</b></div>
+      <div class="hud h2" aria-hidden="true">VALIDACIÓN <b>5 FASES</b><br>EVIDENCIA · OFICINA</div>
       <p class="mx-hint">Arrastra la línea</p>
     </div>
   </div>
@@ -544,26 +594,27 @@ footer p{max-width:90ch}
 <section id="dentro" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label">Lo que te llevas</p>
-      <h2>Qué hay dentro<br>de tu cueva</h2>
-      <p class="lede">Una carpeta lista para abrir en VS Code. Tu IA lee el método y trabaja contigo fase a fase, guardando cada idea en una FICHA.</p>
+      <p class="label">Versión 2.0 Actualizada · 16 de diciembre de 2026</p>
+      <h2>Qué cambia y qué trae<br>Cueva 2.0</h2>
+      <p class="lede">Revisada de arriba a abajo para eliminar los fallos de la v1: carpetas preconfiguradas, <code>.vscode</code> corregido, lanzador 1-clic con protección anti-ZIP y panel visual compilado listo sin instalar Node.js.</p>
     </div>
     <div class="inside">
-      <div class="tree" aria-label="Estructura de la carpeta mi-cueva-tis">
-<pre><b>mi-cueva-tis/</b>
-├─ <i>EMPEZAR.bat</i> / <i>EMPEZAR.command</i>  ← doble clic aquí
-├─ <i>GUIA.html</i>          ← la guía paso a paso
-├─ <b>fichas/</b>            ← tus FICHAS (con ejemplo NAS100)
-├─ <b>datos/</b>             ← tus CSV de precios
-├─ <b>metodo/</b>            ← el método, la plantilla y un chat de prueba
+      <div class="tree" aria-label="Estructura de la carpeta cueva-2.0">
+<pre><b>cueva-2.0/</b>
+├─ <i>abrir_cueva.bat</i> / <i>abrir_cueva.sh</i> ← abre Evidencia + Oficina
+├─ <b>estrategias/_backlog/</b>  ← tus ideas y el ejemplo 004_momentum_usa
+├─ <b>fichas/</b> · <b>datos/</b> · <b>reportes/</b> ← carpetas preconfiguradas
+├─ <b>codigo/</b>                ← motor 5 fases + API visual local
+├─ <b>web/dist/</b>              ← panel visual ya compilado (sin Node)
+├─ <b>docs/</b>                  ← OBJETIVOS.md · MULTI_IA.md · PROTOCOLO
 └─ <u>AGENTS.md · CLAUDE.md · .claude/ · .vscode/</u>
-                       ← el cerebro de tu cueva</pre>
+                           ← 8 agentes, 4 skills y ajustes VS Code</pre>
       </div>
       <div class="cards3">
-        <div class="card"><h3><span class="n">01</span>El Director</h3><p>El jefe de tu cueva. Conoce el método TIS y sus 8 fases, te dice en qué fase está cada idea, pregunta de una en una y te entrega la FICHA.</p></div>
-        <div class="card"><h3><span class="n">04</span>Agentes</h3><p><code>director</code>, <code>hipotesis</code>, <code>reglas</code> y <code>validador</code>: cada uno se encarga de su parte del trabajo.</p></div>
-        <div class="card"><h3><span class="n">03</span>Skills</h3><p>Sus manuales de trabajo: <code>escritor-hipotesis</code> (fase 01), <code>aed</code> (fase 02) y <code>validador-4de4</code> (fase 04).</p></div>
-        <p class="warn"><b>No los toques:</b> <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.claude/</code> y <code>.vscode/</code> son el cerebro de tu cueva. Tienen que quedarse donde están.</p>
+        <div class="card"><h3><span class="n">08</span>Agentes especializados</h3><p>Director, investigación, hipótesis, reglas, validador 5 fases, auditoría, riesgo y documentación. Trabajan coordinados en <code>.claude/agents/</code>.</p></div>
+        <div class="card"><h3><span class="n">05</span>Fases + Panel visual</h3><p>IS/OOS 4/4, Walk-Forward, Zonas Robustas, Monte Carlo y Stress — con interfaz visual <b>Evidencia &amp; Oficina de Agentes</b> en <code>127.0.0.1:8787</code>.</p></div>
+        <div class="card"><h3><span class="n">FIX</span>Fallos v1 corregidos</h3><p><code>.vscode/settings.json</code> ya activa <code>AGENTS.md</code> y <code>CLAUDE.md</code>, añade <code>extensions.json</code>, evita carpetas anidadas y bloquea ejecuciones dentro de ZIPs temporales.</p></div>
+        <p class="warn"><b>No los borres:</b> <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.claude/</code> y <code>.vscode/</code> son el cerebro de tu Cueva 2.0. Tu instalador personalizado los deja configurados automáticamente.</p>
       </div>
     </div>
   </div>
@@ -572,46 +623,60 @@ footer p{max-width:90ch}
 <section id="pasos" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label">Cómo se monta</p>
-      <h2>Tu cueva en 4 pasos</h2>
+      <p class="label">Instalación revisada</p>
+      <h2>Tu Cueva 2.0 en 4 pasos</h2>
     </div>
     <div class="steps4">
-      <div class="step"><span class="sn">01</span><h3>Descomprime</h3><p>Clic derecho en <code>mi-cueva-tis.zip</code> → <b>Extraer todo…</b> (en Mac, doble clic). Trabaja siempre en la carpeta descomprimida. Guárdala en Documentos.</p></div>
-      <div class="step"><span class="sn">02</span><h3>Doble clic en EMPEZAR</h3><p><code>EMPEZAR.bat</code> en Windows o <code>EMPEZAR.command</code> en Mac. Se abre la guía y tu cueva en VS Code. ¿No tienes VS Code? Te lleva a descargarlo gratis.</p></div>
-      <div class="step"><span class="sn">03</span><h3>Activa tu IA</h3><p>Elige una:</p>
+      <div class="step"><span class="sn">01</span><h3>Responde el configurador</h3><p>Abre el <a href="kit/index.html#configurador-cueva2" style="color:var(--signal)">configurador interactivo</a>, elige tu sistema operativo, tu IA y las extensiones que quieres instalar.</p></div>
+      <div class="step"><span class="sn">02</span><h3>Ejecuta tu instalador</h3><p>Descarga tu <code>INSTALAR_CUEVA_2.0.bat</code> (Windows) o <code>.command</code> (Mac). Descarga, descomprime sin duplicar carpetas, crea tus carpetas base e instala tus extensiones.</p></div>
+      <div class="step"><span class="sn">03</span><h3>Conecta tu IA favorita</h3><p>Compatible con:</p>
         <div class="ais">
-          <div class="ai free"><b>Copilot Free</b><span>Viene en VS Code. Solo necesitas cuenta de GitHub.</span></div>
-          <div class="ai"><b>Claude Code</b><span>Extensión de VS Code, con Claude de pago.</span></div>
-          <div class="ai"><b>DeepSeek + Cline</b><span>Pagas solo lo que usas, con tu clave de API.</span></div>
+          <div class="ai free"><b>Copilot Free / Antigravity</b><span>Lee <code>AGENTS.md</code> automáticamente.</span></div>
+          <div class="ai"><b>Claude Code</b><span>Agentes nativos en <code>.claude/agents/</code>.</span></div>
+          <div class="ai"><b>Cline (Gemini / DeepSeek / Ollama)</b><span>Con tu API key o modelos locales.</span></div>
         </div>
       </div>
-      <div class="step"><span class="sn">04</span><h3>Dale tu primera orden</h3><p>Abre un chat nuevo en modo <b>Agent</b> y pega la orden de abajo con tu idea del Reto 1.</p></div>
+      <div class="step"><span class="sn">04</span><h3>Arranca y verifica</h3><p>Haz doble clic en <code>abrir_cueva.bat</code> para ver el panel visual y pega la orden de abajo en tu chat.</p></div>
     </div>
     <div class="order">
-      <div class="order-bar"><span>Tu primera orden al Director</span><button class="copy" type="button" data-copy="orden">Copiar</button></div>
-      <pre id="orden">Director, esta es mi idea: [PEGA AQUÍ TU IDEA DEL RETO 1]
-Pásala por las fases 01 a 03 y guarda la ficha en fichas/</pre>
+      <div class="order-bar"><span>Tu primera orden en Cueva 2.0</span><button class="copy" type="button" data-copy="orden">Copiar</button></div>
+      <pre id="orden">Lee AGENTS.md y CLAUDE.md. Confírmame qué 8 agentes están disponibles y cuál es el estado de 004_momentum_usa. Luego ayúdame a rellenar docs/OBJETIVOS.md paso a paso.</pre>
     </div>
     <ul class="expect">
-      <li><b>Fase a fase</b>Cada respuesta empieza con «Fase XX · nombre · agente o skill».</li>
-      <li><b>Una pregunta cada vez</b>Máximo 3 por fase. Responde corto.</li>
-      <li><b>Fase 02 PENDIENTE</b>Si aún no tienes CSV, es lo correcto: te dice qué bajar.</li>
-      <li><b>Tu FICHA guardada</b>En <code style="font:600 12px var(--f-mono)">fichas/</code>. Compárala con el ejemplo de NAS100.</li>
+      <li><b>8 agentes confirmados</b>Tu IA verifica que lee correctamente el cerebro de Cueva 2.0.</li>
+      <li><b>Ejemplo real incluido</b>Revisa <code>004_momentum_usa</code> en el panel visual de Evidencia antes de cargar tu estrategia.</li>
+      <li><b>Carpetas listas</b><code>estrategias/_backlog/</code>, <code>fichas/</code>, <code>datos/</code> y <code>reportes/</code> preconfiguradas.</li>
+      <li><b>Tu criterio manda</b>Los 4 números de Fase 1 nunca se bajan y la IA nunca opera con tu dinero.</li>
     </ul>
   </div>
 </section>
 
-<section id="coins" style="padding-top:0">
+<section id="hub" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <p class="label">Entrega · Cueva Coins</p>
-      <h2>Gana tus coins</h2>
-      <p class="lede">Abre tu ficha en la carpeta <b style="color:var(--fg)">fichas/</b>, haz una captura y entrégala.</p>
+      <p class="label">Todo el ecosistema intacto</p>
+      <h2>Recursos del Reto y Herramientas</h2>
+      <p class="lede">Nada de lo anterior dejó de funcionar: aquí tienes el configurador de Cueva 2.0 junto a todos los recursos y lead magnets del Reto.</p>
     </div>
-    <div class="coins">
-      <div class="coin"><div class="v">3<small>coins</small></div><p>Entrega la <b>captura de tu FICHA</b> en el grupo de <b>MEGA CUEVA</b>.</p></div>
-      <div class="coin"><div class="v">+2<small>coins</small></div><p>Compártela en tus redes etiquetando a <b>@mariellangsaez</b>.</p></div>
-      <div class="coin t"><div class="v">24<small>horas</small></div><p>Es el plazo para entregar. <b>Hazlo hoy.</b></p></div>
+    <div class="hub-grid">
+      <a class="hub-card" href="kit/index.html#configurador-cueva2">
+        <span class="hk">NUEVO · CUEVA 2.0</span>
+        <h3>Configurador interactivo</h3>
+        <p>Elige tu SO, conecta tu IA, selecciona carpetas preconfiguradas y extensiones de VS Code, y descarga tu <code>.bat</code> / <code>.command</code> listo.</p>
+        <span class="hl">Abrir configurador →</span>
+      </a>
+      <a class="hub-card" href="https://tradeitsimplesolutions.github.io/mega-cueva-tester/" target="_blank" rel="noopener">
+        <span class="hk">HERRAMIENTA ONLINE</span>
+        <h3>Megacueva Tester</h3>
+        <p>Prueba tus ideas con CSV de TradingView y obtén tu veredicto 4/4 fuera de muestra con costes realistas sin instalar nada.</p>
+        <span class="hl">Abrir Megacueva Tester ↗</span>
+      </a>
+      <a class="hub-card" href="kit/index.html">
+        <span class="hk">TODOS LOS RECURSOS</span>
+        <h3>Kit completo del Reto</h3>
+        <p>Prompt de diagnóstico (Día 1), modo chat sin VS Code, <code>METODO.md</code> (Día 3), Guía Día 0 en PDF y checklist.</p>
+        <span class="hl">Entrar al Kit completo →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -620,39 +685,26 @@ Pásala por las fases 01 a 03 y guarda la ficha en fichas/</pre>
   <div class="wrap">
     <div class="sec-head">
       <p class="label">Si algo no va</p>
-      <h2>Soluciones rápidas</h2>
+      <h2>Soluciones rápidas (v2.0)</h2>
     </div>
     <div class="faq">
-      <details open><summary>Windows dice «Windows protegió tu PC»</summary><div>Pulsa <b>Más información</b> → <b>Ejecutar de todas formas</b>. Si prefieres no hacerlo, abre <code>GUIA.html</code> con doble clic: ahí está todo.</div></details>
-      <details><summary>Mac dice que no se puede abrir EMPEZAR</summary><div>Clic derecho en <code>EMPEZAR.command</code> → <b>Abrir</b>. O ve a Ajustes del Sistema → Privacidad y seguridad → <b>Abrir igualmente</b>. Si no, abre <code>GUIA.html</code>.</div></details>
-      <details><summary>No veo los agentes</summary><div>Abriste la carpeta equivocada. Abre la que tiene <code>EMPEZAR</code> y <code>AGENTS.md</code>: a veces queda una carpeta <code>mi-cueva-tis</code> dentro de otra.</div></details>
-      <details><summary>La IA no actúa como Director</summary><div>Escríbele: «Lee AGENTS.md y actúa como el Director».</div></details>
-      <details><summary>No guarda la ficha</summary><div>Comprueba que en el chat está elegido <b>Agent</b> y no «Ask». Cuando pida permiso para crear el archivo, revísalo y acepta.</div></details>
-      <details><summary>Se acabó el límite de Copilot Free</summary><div>Revisa que iniciaste sesión con GitHub. Si se agotó, usa la ruta «¿Prefieres tu chat?» de <code>GUIA.html</code>: copias el Director y las skills en Claude, ChatGPT o DeepSeek en el navegador.</div></details>
-      <details><summary>No quiero instalar VS Code</summary><div>Abre <code>GUIA.html</code> y ve a «¿Prefieres tu chat?». Pegas el Director y las skills en un chat nuevo de tu IA y después tu orden. La IA no guardará archivos: te dará la ficha en el chat y tú la guardas en <code>fichas/</code>.</div></details>
-    </div>
-  </div>
-</section>
-
-<section id="reto" style="padding-top:0">
-  <div class="wrap">
-    <div class="bridge">
-      <div>
-        <p class="label" style="color:var(--amber)">Siguiente nivel · Reto Cueva de Trading</p>
-        <h2 style="margin-top:12px">Hoy tu idea tiene ficha.<br><span>En 5 días, un robot operando.</span></h2>
-        <p>Del 25 al 29 de octubre pasamos tu idea por todo el método: backtest con datos reales, código con Claude y tu robot corriendo en un servidor. Una sola cohorte, desde $97.</p>
-      </div>
-      <a class="btn" href="https://web.tradeitsimplesolutions.com/ventabootcamp">Ver el Reto</a>
+      <details open><summary>Windows dice «Windows protegió tu PC» al abrir el .bat</summary><div>Pulsa <b>Más información</b> → <b>Ejecutar de todas formas</b>. El archivo <code>INSTALAR_CUEVA_2.0.bat</code> es texto plano que puedes abrir con el Bloc de notas para auditar cada línea antes de ejecutarlo.</div></details>
+      <details><summary>Mac dice que no se puede abrir .command o falta permiso</summary><div>Clic derecho en <code>INSTALAR_CUEVA_2.0.command</code> → <b>Abrir</b>, o pega en Terminal: <code>chmod +x ~/Downloads/INSTALAR_CUEVA_2.0.command &amp;&amp; ~/Downloads/INSTALAR_CUEVA_2.0.command</code>.</div></details>
+      <details><summary>Me dio error por ejecutarlo desde dentro del ZIP</summary><div>En Cueva 2.0 añadimos protección automática contra eso: si lo abres dentro de un ZIP temporal, se detiene y te avisa. Muévelo al Escritorio o a Descargas y vuelve a hacer doble clic.</div></details>
+      <details><summary>No veo los agentes o la IA no sigue el método</summary><div>Asegúrate de abrir la carpeta raíz <code>cueva-2.0</code> (la que contiene <code>AGENTS.md</code> y <code>CLAUDE.md</code>) y no una carpeta padre. En el chat, elige modo <b>Agent</b> y escribe: «Lee AGENTS.md y CLAUDE.md».</div></details>
+      <details><summary>Prefiero hacer Fork en GitHub en lugar de descargar el ZIP</summary><div>Usa el botón <b>Solicitar acceso GitHub (Fork)</b> arriba o escribe a Angie con tu usuario de GitHub. También puedes trabajar al instante con <code>cueva-2.0.zip</code> y subirlo después a tu propio repositorio.</div></details>
+      <details><summary>¿Siguen disponibles los recursos anteriores (Día 1, Tester, Día 0, chat sin VS Code)?</summary><div>Sí, todos siguen operativos dentro del <a href="kit/index.html" style="color:var(--signal)">Kit completo del Reto</a> y en <a href="https://tradeitsimplesolutions.github.io/mega-cueva-tester/" target="_blank" rel="noopener" style="color:var(--signal)">Megacueva Tester</a>. Si alguien tiene un enlace antiguo al paquete v1, sigue conservándose para no romper ningún link.</div></details>
     </div>
   </div>
 </section>
 
 <section class="final" style="text-align:center">
   <div class="wrap endcta">
-    <h2>Tú pones el criterio.<br><span>Ellos hacen el trabajo.</span></h2>
-    <a class="dl"  href="mi-cueva-tis.zip" download="mi-cueva-tis.zip">
+    <span class="ver-badge">Versión 2.0 Actualizada · <b>16 de diciembre de 2026</b></span>
+    <h2>Tú pones el criterio.<br><span>Cueva 2.0 hace el trabajo.</span></h2>
+    <a class="dl" href="kit/index.html#configurador-cueva2">
   <span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg></span>
-  <span class="dl-tx"><b>Descarga tu Cueva TIS aquí</b><small>mi-cueva-tis.zip · 43 KB · Windows y Mac · gratis</small></span>
+  <span class="dl-tx"><b>Abrir configurador de Cueva 2.0</b><small>Genera tu instalador .bat / .command o descarga cueva-2.0.zip</small></span>
 </a>
   </div>
 </section>
@@ -661,7 +713,7 @@ Pásala por las fases 01 a 03 y guarda la ficha en fichas/</pre>
 <footer>
   <div class="wrap">
     <img class="logo" src="assets/logo-tiss.png" width="900" height="280" alt="TISS · Trade It Simple Solutions">
-    <p>La Cueva TIS no opera, no da señales de compra o venta y no promete rentabilidad. Es una herramienta educativa para ordenar tu trabajo con el método TIS. Tú pones el criterio y decides.</p>
+    <p>Cueva 2.0 (Versión 2.0 Actualizada · 16 de diciembre de 2026) no opera, no da señales de compra o venta y no promete rentabilidad. Es una herramienta educativa para ordenar tu trabajo con el método TIS. Tú pones el criterio y decides.</p>
     <p><strong style="color:var(--fg)">Advertencia de riesgo:</strong> operar e invertir en mercados financieros implica riesgos y puede generar pérdidas. Todo el contenido tiene fines exclusivamente educativos y no constituye asesoramiento financiero personalizado.</p>
     <p>© 2026 Trade It Simple Solutions® · <a href="https://www.instagram.com/mariellangsaez/" style="color:var(--signal)">@mariellangsaez</a></p>
   </div>
@@ -669,6 +721,81 @@ Pásala por las fases 01 a 03 y guarda la ficha en fichas/</pre>
 
 <script>
 (function(){
+  /* ---------- gate de acceso (compartido con /kit/) ---------- */
+  var HASH_OK = '2b7b551f1c2db8c913761c7f81fa29aac60c040217464c1cbb6dcfb9c248bdd6';
+  var GATE_STORE = 'tis_cueva2_gate_v1';
+
+  function sha256Fallback(ascii){
+    function r(v,a){return (v>>>a)|(v<<(32-a));}
+    var m=Math.pow, maxW=m(2,32), i, j, res='', w=[], l=ascii.length*8,
+      h0=sha256Fallback.h=sha256Fallback.h||[], k=sha256Fallback.k=sha256Fallback.k||[], pc=k.length, comp={};
+    for(var c=2; pc<64; c++){
+      if(!comp[c]){
+        for(i=0;i<313;i+=c) comp[i]=c;
+        h0[pc]=(m(c,.5)*maxW)|0; k[pc++]=(m(c,1/3)*maxW)|0;
+      }
+    }
+    var h=h0.slice(0,8);
+    ascii+='\x80'; while(ascii.length%64-56) ascii+='\x00';
+    for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i); if(j>>8) return ''; w[i>>2]|=j<<((3-i)%4)*8;}
+    w[w.length]=((l/maxW)|0); w[w.length]=(l|0);
+    for(j=0;j<w.length;){
+      var W=w.slice(j,j+=16), oh=h.slice(0);
+      for(i=0;i<64;i++){
+        var w15=W[i-15], w2=W[i-2], a=h[0], e=h[4];
+        var t1=h[7]+(r(e,6)^r(e,11)^r(e,25))+((e&h[5])^((~e)&h[6]))+k[i]+(W[i]=(i<16)?W[i]:(W[i-16]+(r(w15,7)^r(w15,18)^(w15>>>3))+W[i-7]+(r(w2,17)^r(w2,19)^(w2>>>10)))|0);
+        var t2=(r(a,2)^r(a,13)^r(a,22))+((a&h[1])^(a&h[2])^(h[1]&h[2]));
+        h=[(t1+t2)|0].concat(h); h[4]=(h[4]+t1)|0; h.pop();
+      }
+      for(i=0;i<8;i++) h[i]=(h[i]+oh[i])|0;
+    }
+    for(i=0;i<8;i++) for(j=3;j+1;j--){var b=(h[i]>>(j*8))&255; res+=((b<16)?'0':'')+b.toString(16);}
+    return res;
+  }
+
+  function hashKey(str){
+    if(window.crypto && window.crypto.subtle && window.isSecureContext){
+      return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(buf){
+        return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+      });
+    }
+    return Promise.resolve(sha256Fallback(str));
+  }
+
+  var overlay=document.getElementById('gateOverlay');
+  var gateForm=document.getElementById('gateForm');
+  var gateInput=document.getElementById('gateKey');
+  var gateErr=document.getElementById('gateErr');
+  var btnLock=document.getElementById('btnLock');
+
+  function unlock(){
+    document.body.classList.remove('locked');
+    overlay.hidden=true;
+    try{localStorage.setItem(GATE_STORE, HASH_OK);}catch(e){}
+  }
+  function lock(){
+    try{localStorage.removeItem(GATE_STORE);}catch(e){}
+    document.body.classList.add('locked');
+    overlay.hidden=false;
+    gateInput.value='';
+    gateErr.textContent='';
+    setTimeout(function(){gateInput.focus();}, 40);
+  }
+  try{if(localStorage.getItem(GATE_STORE)===HASH_OK) unlock();}catch(e){}
+  gateForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var val=gateInput.value;
+    gateErr.textContent='';
+    hashKey(val).then(function(h){
+      if(h===HASH_OK){
+        unlock();
+      } else {
+        gateErr.textContent='Clave incorrecta. Revisa que esté todo en MAYÚSCULAS y todo pegado (sin espacios).';
+      }
+    });
+  });
+  if(btnLock) btnLock.addEventListener('click', lock);
+
   const $=s=>document.querySelector(s);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* human | machine split */
