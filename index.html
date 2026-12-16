@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cueva 2.0 · Versión 2.0 Actualizada · Trade It Simple</title>
-<meta name="description" content="Cueva 2.0 (Versión 2.0 Actualizada · 16 de diciembre de 2026): tu mesa de trading sistemático con 8 agentes, 4 skills, motor de 5 fases, panel visual Evidencia + Oficina de Agentes y configurador interactivo.">
+<meta name="description" content="Cueva 2.0 (Versión 2.0 Actualizada · 16 de diciembre de 2026): tu mesa de trading sistemático con 9 agentes (incluyendo Agente de Ayuda), Protocolo Sentinel completo de 8 fases, panel visual Evidencia + Oficina de Agentes y configurador interactivo.">
 <meta property="og:title" content="Cueva 2.0 · Versión 2.0 Actualizada · Trade It Simple">
-<meta property="og:description" content="Cueva 2.0: 8 agentes, 4 skills, motor de validación en 5 fases, panel visual interactivo y guía de configuración para Claude Code, Antigravity, Copilot o Cline.">
+<meta property="og:description" content="Cueva 2.0: 9 agentes (+ Agente de Ayuda), Protocolo Sentinel de 8 fases con reglas [DURO] vs [CALIBRABLE], panel visual interactivo y guía de configuración multi-IA.">
 <meta property="og:image" content="assets/mariel.jpg">
 <meta name="theme-color" content="#070A09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -522,7 +522,7 @@ body.locked header,body.locked main,body.locked footer{filter:blur(10px);pointer
     <div class="hero-copy">
       <span class="ver-badge">Versión 2.0 Actualizada · <b>16 de diciembre de 2026</b></span>
       <h1>Tu nueva <span class="g">Cueva 2.0</span></h1>
-      <p class="promise">Sustituye la Cueva v1 por la versión completa: <em>8 agentes especializados</em>, <em>4 skills</em>, motor de validación en <em>5 fases</em>, panel visual <em>Evidencia + Oficina</em> y configurador personalizado.</p>
+      <p class="promise">Sustituye la Cueva v1 por la versión completa: <em>9 agentes</em> (incluyendo el nuevo <em>Agente de Ayuda</em>), <em>Protocolo Sentinel de 8 fases</em> con pautas calibrables, panel visual <em>Evidencia + Oficina</em> y configurador personalizado.</p>
       <a class="dl" id="dlTop" href="kit/index.html#configurador-cueva2">
   <span class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg></span>
   <span class="dl-tx"><b>Configurar y descargar Cueva 2.0</b><small>Elige tu SO, tu IA y extensiones → descarga tu instalador .bat / .command</small></span>
@@ -584,8 +584,8 @@ body.locked header,body.locked main,body.locked footer{filter:blur(10px);pointer
         <span class="mx-cap l">Intuición</span>
         <span class="mx-cap r">Reglas</span>
       </div>
-      <div class="hud h1" aria-hidden="true"><span class="dot"></span>CUEVA 2.0 · <b>8 AGENTES</b></div>
-      <div class="hud h2" aria-hidden="true">VALIDACIÓN <b>5 FASES</b><br>EVIDENCIA · OFICINA</div>
+      <div class="hud h1" aria-hidden="true"><span class="dot"></span>CUEVA 2.0 · <b>9 AGENTES</b></div>
+      <div class="hud h2" aria-hidden="true">SENTINEL <b>8 FASES</b><br>@AYUDA · OFICINA</div>
       <p class="mx-hint">Arrastra la línea</p>
     </div>
   </div>
@@ -604,15 +604,16 @@ body.locked header,body.locked main,body.locked footer{filter:blur(10px);pointer
 ├─ <i>abrir_cueva.bat</i> / <i>abrir_cueva.sh</i> ← abre Evidencia + Oficina
 ├─ <b>estrategias/_backlog/</b>  ← tus ideas y el ejemplo 004_momentum_usa
 ├─ <b>fichas/</b> · <b>datos/</b> · <b>reportes/</b> ← carpetas preconfiguradas
-├─ <b>codigo/</b>                ← motor 5 fases + API visual local
+├─ <b>codigo/</b>                ← motor común + API visual local
 ├─ <b>web/dist/</b>              ← panel visual ya compilado (sin Node)
-├─ <b>docs/</b>                  ← OBJETIVOS.md · MULTI_IA.md · PROTOCOLO
+├─ <b>docs/PROTOCOLO.md</b>      ← Protocolo Sentinel completo (8 fases)
+├─ <b>docs/OBJETIVOS.md</b> · <b>MULTI_IA.md</b> ← perfil y guía multi-IA
 └─ <u>AGENTS.md · CLAUDE.md · .claude/ · .vscode/</u>
-                           ← 8 agentes, 4 skills y ajustes VS Code</pre>
+                           ← 9 agentes (+ @ayuda) y ajustes VS Code</pre>
       </div>
       <div class="cards3">
-        <div class="card"><h3><span class="n">08</span>Agentes especializados</h3><p>Director, investigación, hipótesis, reglas, validador 5 fases, auditoría, riesgo y documentación. Trabajan coordinados en <code>.claude/agents/</code>.</p></div>
-        <div class="card"><h3><span class="n">05</span>Fases + Panel visual</h3><p>IS/OOS 4/4, Walk-Forward, Zonas Robustas, Monte Carlo y Stress — con interfaz visual <b>Evidencia &amp; Oficina de Agentes</b> en <code>127.0.0.1:8787</code>.</p></div>
+        <div class="card"><h3><span class="n">09</span>Agentes (+ Agente de Ayuda)</h3><p>El nuevo <code>@ayuda</code> (soporte paso a paso, dudas, CSVs e instalación) junto a <code>investigador</code>, <code>protocolo</code>, <code>motor</code>, <code>validador</code>, <code>auditor-objetivos</code>, <code>acciones-usa</code>, <code>monitor-ejecucion</code> y <code>eficiencia</code>.</p></div>
+        <div class="card"><h3><span class="n">08</span>Fases · Protocolo Sentinel</h3><p>Las 8 fases completas en <code>docs/PROTOCOLO.md</code> separando lo <code>[DURO]</code> (4 criterios OOS, costes reales, anti-look-ahead) de lo <code>[CALIBRABLE]</code> (tramo sellado, épocas 3 años, p95 MaxDD &lt; 30 %, bootstrapping y régimen malo contra activo).</p></div>
         <div class="card"><h3><span class="n">FIX</span>Fallos v1 corregidos</h3><p><code>.vscode/settings.json</code> ya activa <code>AGENTS.md</code> y <code>CLAUDE.md</code>, añade <code>extensions.json</code>, evita carpetas anidadas y bloquea ejecuciones dentro de ZIPs temporales.</p></div>
         <p class="warn"><b>No los borres:</b> <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.claude/</code> y <code>.vscode/</code> son el cerebro de tu Cueva 2.0. Tu instalador personalizado los deja configurados automáticamente.</p>
       </div>
@@ -640,13 +641,13 @@ body.locked header,body.locked main,body.locked footer{filter:blur(10px);pointer
     </div>
     <div class="order">
       <div class="order-bar"><span>Tu primera orden en Cueva 2.0</span><button class="copy" type="button" data-copy="orden">Copiar</button></div>
-      <pre id="orden">Lee AGENTS.md y CLAUDE.md. Confírmame qué 8 agentes están disponibles y cuál es el estado de 004_momentum_usa. Luego ayúdame a rellenar docs/OBJETIVOS.md paso a paso.</pre>
+      <pre id="orden">Lee AGENTS.md, CLAUDE.md y docs/PROTOCOLO.md. Confírmame los 9 agentes disponibles (incluido @ayuda) y las 8 fases del Protocolo Sentinel. Luego actúa como @ayuda para ayudarme a arrancar y rellenar docs/OBJETIVOS.md paso a paso.</pre>
     </div>
     <ul class="expect">
-      <li><b>8 agentes confirmados</b>Tu IA verifica que lee correctamente el cerebro de Cueva 2.0.</li>
-      <li><b>Ejemplo real incluido</b>Revisa <code>004_momentum_usa</code> en el panel visual de Evidencia antes de cargar tu estrategia.</li>
+      <li><b>9 agentes (+ @ayuda)</b>Tu IA verifica los 9 agentes y te acompaña sin dejarte atascado.</li>
+      <li><b>Protocolo Sentinel 8 fases</b>Criterios <code>[DURO]</code> claros y pautas <code>[CALIBRABLE]</code> flexibles.</li>
       <li><b>Carpetas listas</b><code>estrategias/_backlog/</code>, <code>fichas/</code>, <code>datos/</code> y <code>reportes/</code> preconfiguradas.</li>
-      <li><b>Tu criterio manda</b>Los 4 números de Fase 1 nunca se bajan y la IA nunca opera con tu dinero.</li>
+      <li><b>Tu criterio manda</b>Los 4 números de Fase 04 nunca se bajan y la IA nunca opera con tu dinero.</li>
     </ul>
   </div>
 </section>
