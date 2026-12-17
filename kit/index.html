@@ -541,7 +541,7 @@ Solo al final del resultado completo (no en cada pregunta), añade: #MegaCueva �
               <button type="button" class="btn" id="btnGenScript">⬇ Descargar mi instalador personalizado (.bat)</button>
               <a class="btn ghost" href="../cueva-2.0.zip" download="cueva-2.0.zip">⬇ Descargar Cueva 2.0 (.zip)</a>
               <button type="button" class="btn ghost" id="btnCopyGit">Copiar comando git / terminal</button>
-              <a class="btn ghost" href="mailto:Angiereyes@tradeitsimplesolutions.com?subject=Solicitud%20acceso%20Fork%20Cueva%202.0&amp;body=Hola%20Angie%2C%0A%0ASolicito%20acceso%20al%20repositorio%20de%20Cueva%202.0%20para%20hacer%20Fork.%0A-%20Mi%20usuario%20de%20GitHub%3A%20%0A-%20Mi%20correo%20de%20compra%3A%20%0A%0A%C2%A1Gracias!" id="btnReqFork">Solicitar acceso Fork GitHub ↗</a>
+              <a class="btn ghost" href="https://github.com/mlangsfinance-stack/cueva-2.0" target="_blank" rel="noopener" id="btnReqFork">Hacer Fork en GitHub ↗</a>
             </div>
 
             <div class="cfg-guide" id="cfgGuideBox"></div>
@@ -1060,7 +1060,9 @@ Veredicto **X/4**. Solo 4/4 aprueba. **No se bajan nunca** para que algo pase.
   });
 
   /* ---------- 4. CONFIGURADOR INTERACTIVO CUEVA 2.0 ---------- */
-  var ZIP_URL = 'https://tradeitsimplesolutions.github.io/mi-cueva-tis/cueva-2.0.zip';
+  var ZIP_URL = (location.protocol === 'https:' || location.protocol === 'http:')
+    ? new URL('../cueva-2.0.zip', location.href).href
+    : 'https://mlangsfinance-stack.github.io/mi-cueva-tis/cueva-2.0.zip';
   var cfg = { os:'win', ai:'claude', exts:{}, folders:{carpetas:true, vscode:true, abrir:true} };
 
   var EXT_CATALOG = [
